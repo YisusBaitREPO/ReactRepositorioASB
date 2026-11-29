@@ -1,4 +1,3 @@
-import { useState } from 'react'
 
 import { Route, Routes } from 'react-router-dom'
 import Layout from './componentes/Layout'
@@ -8,10 +7,11 @@ import Nosotros from './pages/Nosotros'
 import Transparencia from './pages/Transparencia'
 import Contacto from './pages/Contacto'
 import ReservarCursos from './pages/ReservarCursos'
+import DetalleCurso from './pages/DetalleCursos'
+import GestionCategorias from './componentes/GestionarCategorias'
 import "./CSS/estilosPrincipales.css"
 
 function App() {
-  const [count, setCount] = useState(0)
 
   return (
     <>
@@ -25,6 +25,12 @@ function App() {
             <Route path="/transparencia" element={<Layout><Transparencia/></Layout>} />
             
             <Route path='/reservar-cursos' element={<Layout><ReservarCursos/></Layout>}/>
+
+            <Route path="/reservar-cursos" element={<Layout><ReservarCursos /></Layout>} />
+              
+            <Route path="/reservar-cursos/:id" element={<Layout><ReservarCursos /></Layout>} />
+            
+            <Route path="/detalle-curso/:id" element={<DetalleCurso />} />
             
             <Route path="/contacto" element={<Layout><Contacto/></Layout>} />
         </Routes>
