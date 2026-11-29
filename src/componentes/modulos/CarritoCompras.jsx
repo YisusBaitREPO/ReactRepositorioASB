@@ -1,14 +1,68 @@
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
+import { createPortal } from "react-dom";
+import { useIdioma } from "../../context/IdiomaContext";
 
 export default function CarritoCompras({ cursos, carrito, setCarrito }) {
 
     const navegar = useNavigate();
 
+    // Obtiene el idioma seleccionado y las traducciones del contexto.
+    const { idioma, textos } = useIdioma();
+    const t = textos.carrito;
+
+    // Configura la región según el idioma seleccionado.
+    const region = {
+        es: "es-PE",
+        en: "en-US",
+        fr: "fr-FR"
+    };
+    const moneda = {
+    es: "PEN",
+    en: "USD",
+    fr: "EUR"
+};
+
     const [mostrarCarrito, setMostrarCarrito] = useState(false);
     const [compraExitosa, setCompraExitosa] = useState(false);
     const [fechaCompra, setFechaCompra] = useState("");
+    const [carritoCargado, setCarritoCargado] = useState(false);
+
+    // Recupera el carrito guardado cuando se carga el componente.
+    useEffect(() => {
+        try {
+            const carritoGuardado = localStorage.getItem("carrito");
+
+            if (carritoGuardado) {
+                setCarrito(JSON.parse(carritoGuardado));
+            }
+        } catch (error) {
+            console.error("Error al recuperar el carrito:", error);
+        }
+
+        setCarritoCargado(true);
+    }, [setCarrito]);
+
+    // Guarda automáticamente el carrito cada vez que cambia.
+    useEffect(() => {
+        if (carritoCargado) {
+            localStorage.setItem("carrito", JSON.stringify(carrito));
+        }
+    }, [carrito, carritoCargado]);
+
+    // Obtiene el nombre del curso traducido según el idioma seleccionado.
+    function obtenerNombreCurso(item) {
+        return item.traducciones?.[idioma]?.nombre || item.nombre;
+    }
+
+    // Formatea los precios según la región y moneda seleccionadas.
+function formatearPrecio(precio) {
+    return new Intl.NumberFormat(region[idioma] || "es-PE", {
+        style: "currency",
+        currency: moneda[idioma] || "PEN"
+    }).format(Number(precio));
+}
 
     // Aumenta en una unidad la cantidad de un curso seleccionado.
     function aumentarCantidad(id) {
@@ -38,7 +92,7 @@ export default function CarritoCompras({ cursos, carrito, setCarrito }) {
         (total, item) => total + item.cantidad, 0
     );
 
-    // Suma los subtotales de todos los cursos para obtener el importe final.
+    // Calcula el importe final sumando los subtotales.
     const precioTotal = carrito.reduce(
         (total, item) => total + Number(item.precioMensual) * item.cantidad,
         0
@@ -48,7 +102,7 @@ export default function CarritoCompras({ cursos, carrito, setCarrito }) {
     function irARegistro() {
         const cursosSeleccionados = carrito.map(item => ({
             id: item.id,
-            nombre: item.nombre,
+            nombre: obtenerNombreCurso(item),
             cantidad: item.cantidad,
             precioMensual: Number(item.precioMensual),
             subtotal: Number(item.precioMensual) * item.cantidad
@@ -58,10 +112,7 @@ export default function CarritoCompras({ cursos, carrito, setCarrito }) {
             state: {
                 cursos: cursosSeleccionados,
                 moneda: "PEN",
-                totalFormateado: new Intl.NumberFormat("es-PE", {
-                    style: "currency",
-                    currency: "PEN"
-                }).format(precioTotal)
+                totalFormateado: formatearPrecio(precioTotal)
             }
         });
     }
@@ -70,91 +121,162 @@ export default function CarritoCompras({ cursos, carrito, setCarrito }) {
     function continuarComoInvitado() {
         const fechaActual = new Date();
 
-        setFechaCompra(new Intl.DateTimeFormat("es-PE", {
-            dateStyle: "long",
-            timeStyle: "short"
-        }).format(fechaActual));
+        setFechaCompra(new Intl.DateTimeFormat(
+            region[idioma] || "es-PE",
+            {
+                dateStyle: "long",
+                timeStyle: "short"
+            }
+        ).format(fechaActual));
 
         setCompraExitosa(true);
         setCarrito([]);
     }
 
-    return (
+    // Renderiza el carrito directamente en body para evitar problemas
+    // de posicionamiento causados por los filtros aplicados a #root.
+    return createPortal(
         <section className="carrito-compras">
 
             {!mostrarCarrito && (
-                <button className="boton-carrito" type="button" onClick={() => setMostrarCarrito(true)} aria-label={"Abrir carrito con " + cantidadTotal + " productos"}>
+                <button
+                    className="boton-carrito"
+                    type="button"
+                    onClick={() => setMostrarCarrito(true)}
+                    aria-label={t.abrir + " " + cantidadTotal + " " + t.productos}
+                >
                     🛒
                     <span className="contador-carrito">{cantidadTotal}</span>
                 </button>
             )}
 
             {mostrarCarrito && (
-                <section className="fondo-modal-carrito" onClick={() => setMostrarCarrito(false)}>
+                <section
+                    className="fondo-modal-carrito"
+                    onClick={() => setMostrarCarrito(false)}
+                >
 
-                    <section className="modal-carrito" role="dialog" aria-modal="true" aria-labelledby="titulo-carrito" onClick={e => e.stopPropagation()}>
+                    <section
+                        className="modal-carrito"
+                        role="dialog"
+                        aria-modal="true"
+                        aria-labelledby="titulo-carrito"
+                        onClick={e => e.stopPropagation()}
+                    >
 
-                        <button className="cerrar-carrito" type="button" onClick={() => setMostrarCarrito(false)} aria-label="Cerrar carrito">
+                        <button
+                            className="cerrar-carrito"
+                            type="button"
+                            onClick={() => setMostrarCarrito(false)}
+                            aria-label={t.cerrar}
+                        >
                             ×
                         </button>
 
                         {compraExitosa ? (
                             <section className="compra-exitosa" role="status">
-                                <span className="check-compra" aria-hidden="true">✓</span>
-                                <h2>¡Compra exitosa!</h2>
-                                <p>Tu compra se ha registrado correctamente.</p>
-                                <p>Fecha de compra: {fechaCompra}</p>
 
-                                <button type="button" onClick={() => {
-                                    setCompraExitosa(false);
-                                    setMostrarCarrito(false);
-                                }}>
-                                    Continuar
+                                <span className="check-compra" aria-hidden="true">✓</span>
+
+                                <h2>{t.compraExitosa}</h2>
+
+                                <p>{t.compraDescripcion}</p>
+
+                                <p>{t.fechaCompra}: {fechaCompra}</p>
+
+                                <button
+                                    type="button"
+                                    onClick={() => {
+                                        setCompraExitosa(false);
+                                        setMostrarCarrito(false);
+                                    }}
+                                >
+                                    {t.continuar}
                                 </button>
+
                             </section>
                         ) : (
                             <>
-                                <h2 id="titulo-carrito">Mi carrito</h2>
+                                <h2 id="titulo-carrito">{t.titulo}</h2>
 
                                 {carrito.length === 0 ? (
-                                    <p>Tu carrito está vacío.</p>
+                                    <p>{t.vacio}</p>
                                 ) : (
                                     <>
                                         {carrito.map(item => (
                                             <article className="producto-carrito" key={item.id}>
-                                                <img src={item.imagen} alt={"Imagen del curso " + item.nombre} loading="lazy" />
 
-                                                <h3>{item.nombre}</h3>
-                                                <p>Precio: S/ {item.precioMensual}</p>
+                                                <img
+                                                    src={item.imagen}
+                                                    alt={obtenerNombreCurso(item)}
+                                                    loading="lazy"
+                                                />
+
+                                                <h3>{obtenerNombreCurso(item)}</h3>
+
+                                                <p>
+                                                    {t.precio}: {formatearPrecio(item.precioMensual)}
+                                                </p>
 
                                                 <div className="controles-carrito">
-                                                    <button type="button" onClick={() => disminuirCantidad(item.id)} aria-label={"Disminuir cantidad de " + item.nombre}>−</button>
+
+                                                    <button
+                                                        type="button"
+                                                        onClick={() => disminuirCantidad(item.id)}
+                                                        aria-label={t.disminuir + " " + obtenerNombreCurso(item)}
+                                                    >
+                                                        −
+                                                    </button>
+
                                                     <span>{item.cantidad}</span>
-                                                    <button type="button" onClick={() => aumentarCantidad(item.id)} aria-label={"Aumentar cantidad de " + item.nombre}>+</button>
+
+                                                    <button
+                                                        type="button"
+                                                        onClick={() => aumentarCantidad(item.id)}
+                                                        aria-label={t.aumentar + " " + obtenerNombreCurso(item)}
+                                                    >
+                                                        +
+                                                    </button>
+
                                                 </div>
 
-                                                <p>Subtotal: S/ {(Number(item.precioMensual) * item.cantidad).toFixed(2)}</p>
+                                                <p>
+                                                    {t.subtotal}: {formatearPrecio(
+                                                        Number(item.precioMensual) * item.cantidad
+                                                    )}
+                                                </p>
 
-                                                <button type="button" onClick={() => eliminarDelCarrito(item.id)}>
-                                                    Quitar
+                                                <button
+                                                    type="button"
+                                                    onClick={() => eliminarDelCarrito(item.id)}
+                                                >
+                                                    {t.quitar}
                                                 </button>
+
                                             </article>
                                         ))}
-                                        <h3>Total: S/ {precioTotal.toFixed(2)}</h3>
+
+                                        <h3>
+                                            {t.total}: {formatearPrecio(precioTotal)}
+                                        </h3>
 
                                         <button type="button" onClick={irARegistro}>
-                                            Pagar ahora
+                                            {t.pagar}
                                         </button>
+
                                         <button type="button" onClick={continuarComoInvitado}>
-                                            Continuar como invitado
+                                            {t.invitado}
                                         </button>
                                     </>
                                 )}
                             </>
                         )}
+
                     </section>
                 </section>
             )}
-        </section>
+
+        </section>,
+        document.body
     );
 }

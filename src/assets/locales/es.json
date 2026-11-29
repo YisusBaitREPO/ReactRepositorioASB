@@ -140,7 +140,42 @@
         "fecha": "Fecha",
         "hora": "Hora",
         "cerrar": "Cerrar",
-        "detalle": "Detalles del curso"
+        "detalle": "Detalles del curso",
+        "administracionTitulo": "Administración de cursos",
+        "administracionDescripcion": "Gestiona los cursos de educación digital de Aprende sin Barreras.",
+        "registrarCurso": "Registrar curso",
+        "gestionarCategorias": "Gestionar categorías",
+        "editarCurso": "Editar curso",
+        "listadoTitulo": "Listado de cursos",
+        "confirmarEliminar": "¿Estás seguro de que deseas eliminar el curso",
+        "eliminado": "¡Curso eliminado correctamente!",
+        "errorEliminar": "No se pudo eliminar el curso.",
+        "eliminando": "Eliminando...",
+        "editar": "Editar",
+        "catalogoTitulo": "Catálogo de cursos",
+        "cursosEncontrados": "Cursos encontrados",
+        "buscarCurso": "Buscar curso",
+        "placeholderBuscar": "Escribe el nombre de un curso...",
+        "volverCatalogo": "Volver al catálogo"
+},
+"carrito": {
+    "titulo": "Mi carrito",
+    "vacio": "Tu carrito está vacío.",
+    "precio": "Precio",
+    "subtotal": "Subtotal",
+    "total": "Total",
+    "quitar": "Quitar",
+    "pagar": "Pagar ahora",
+    "invitado": "Continuar como invitado",
+    "compraExitosa": "¡Compra exitosa!",
+    "compraDescripcion": "Tu compra se ha registrado correctamente.",
+    "fechaCompra": "Fecha de compra",
+    "continuar": "Continuar",
+    "abrir": "Abrir carrito con",
+    "productos": "productos",
+    "cerrar": "Cerrar carrito",
+    "disminuir": "Disminuir cantidad de",
+    "aumentar": "Aumentar cantidad de"
 }
 }
 

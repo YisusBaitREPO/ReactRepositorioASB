@@ -64,11 +64,11 @@ body {
     position: sticky;
     top: 0;
     z-index: 1000;
-    background-color: #ffffff;
-    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
     background-color: var(--blanco);
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
     padding: 20px 0;
     border-bottom: 1px solid var(--borde);
+    animation: aparecer 0.8s ease;
 }
 
 .encabezado-contenido {
@@ -80,10 +80,21 @@ body {
 }
 
 .logo {
-    font-size: 24px;
-    font-weight: bold;
+    display: flex;
+    align-items: center;
     text-decoration: none;
-    color: var(--azul-oscuro);
+    transition: transform 0.3s ease;
+}
+
+.logo:hover {
+    transform: scale(1.05);
+}
+
+.logo img {
+    width: 145px;
+    height: auto;
+    display: block;
+    object-fit: contain;
 }
 
 .logo span {
@@ -103,6 +114,7 @@ body {
     text-decoration: none;
     font-weight: bold;
     padding: 8px 0;
+    transition: color 0.3s ease;
 }
 
 .menu a:hover,
@@ -112,20 +124,15 @@ body {
     text-underline-offset: 6px;
 }
 
-/* LOGO DEL SITIO */
-
-.logo {
-    display: flex;
-    align-items: center;
-    text-decoration: none;
+.menu li {
+    animation: aparecerArriba 0.6s ease both;
 }
 
-.logo img {
-    width: 145px;
-    height: auto;
-    display: block;
-    object-fit: contain;
-}
+.menu li:nth-child(1) { animation-delay: 0.1s; }
+.menu li:nth-child(2) { animation-delay: 0.2s; }
+.menu li:nth-child(3) { animation-delay: 0.3s; }
+.menu li:nth-child(4) { animation-delay: 0.4s; }
+.menu li:nth-child(5) { animation-delay: 0.5s; }
 
 /* =====================================
    ELEMENTOS GENERALES
@@ -142,6 +149,7 @@ body {
     text-align: center;
     max-width: 750px;
     margin: 0 auto 40px;
+    animation: aparecerArriba 0.8s ease both;
 }
 
 .titulo-seccion h1,
@@ -170,10 +178,17 @@ body {
     font-size: 16px;
     font-weight: bold;
     cursor: pointer;
+    transition: transform 0.3s ease, background-color 0.3s ease, box-shadow 0.3s ease;
 }
 
 .boton:hover {
     background-color: var(--azul-oscuro);
+    transform: translateY(-4px);
+    box-shadow: 0 7px 15px rgba(24, 59, 99, 0.2);
+}
+
+.boton:active {
+    transform: scale(0.97);
 }
 
 /* =====================================
@@ -196,6 +211,14 @@ body {
     flex: 1;
 }
 
+.portada-texto {
+    animation: aparecerIzquierda 0.9s ease both;
+}
+
+.portada-imagen {
+    animation: aparecerDerecha 0.9s ease both;
+}
+
 .portada h1 {
     color: var(--azul-oscuro);
     font-size: 42px;
@@ -213,6 +236,11 @@ body {
     width: 100%;
     border-radius: 15px;
     height: auto;
+    transition: transform 0.5s ease;
+}
+
+.portada-imagen img:hover {
+    transform: scale(1.03);
 }
 
 .beneficios {
@@ -220,13 +248,6 @@ body {
     grid-template-columns: repeat(3, 1fr);
     gap: 20px;
     margin-top: 35px;
-}
-
-.beneficio {
-    background-color: var(--blanco);
-    padding: 22px;
-    border: 1px solid var(--borde);
-    border-radius: 10px;
 }
 
 /* =====================================
@@ -240,15 +261,35 @@ body {
 }
 
 .tarjeta-curso {
+    position: relative;
+    overflow: hidden;
+    min-height: 300px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
     padding: 25px;
     border: 1px solid var(--borde);
     border-radius: 12px;
     background-color: var(--blanco);
+    transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+    animation: aparecerArriba 0.8s ease both;
+}
+
+.tarjeta-curso:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 10px 25px rgba(24, 59, 99, 0.13);
+    border-color: var(--azul);
 }
 
 .curso-icono {
+    display: inline-block;
     font-size: 35px;
     margin-bottom: 12px;
+    transition: transform 0.4s ease;
+}
+
+.tarjeta-curso:hover .curso-icono {
+    transform: scale(1.2) rotate(8deg);
 }
 
 .tarjeta-curso h2 {
@@ -264,6 +305,55 @@ body {
 
 .tarjeta-curso a {
     font-weight: bold;
+    transition: color 0.3s ease;
+}
+
+.tarjeta-curso a:hover {
+    color: var(--azul-oscuro);
+    text-decoration-thickness: 2px;
+}
+
+/* IMAGEN DE FONDO DE LAS TARJETAS */
+
+.curso-imagen {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    z-index: 0;
+}
+
+.curso-imagen img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.65;
+    -webkit-mask-image: radial-gradient(ellipse at center, black 45%, transparent 100%);
+    mask-image: radial-gradient(ellipse at center, black 45%, transparent 100%);
+}
+
+.tarjeta-curso::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 65%;
+    background: linear-gradient(to bottom, transparent, white 45%);
+    z-index: 1;
+    pointer-events: none;
+}
+
+.tarjeta-curso h2,
+.tarjeta-curso p,
+.tarjeta-curso a {
+    position: relative;
+    z-index: 2;
+}
+
+.tarjeta-curso:nth-child(2) {
+    animation-delay: 0.15s;
 }
 
 /* =====================================
@@ -271,15 +361,90 @@ body {
 ===================================== */
 
 .nosotros-portada {
+    position: relative;
+    overflow: hidden;
     background-color: var(--celeste);
     padding: 65px 0;
     text-align: center;
+    animation: aparecer 0.9s ease;
 }
 
 .nosotros-texto {
     max-width: 850px;
     margin: auto;
     text-align: center;
+}
+
+.nosotros-portada-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    z-index: 0;
+}
+
+.nosotros-portada::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgba(255,255,255,0.95), rgba(255,255,255,0.75), rgba(255,255,255,0.30));
+    z-index: 1;
+    pointer-events: none;
+}
+
+.nosotros-portada .contenedor {
+    position: relative;
+    z-index: 2;
+}
+
+.nosotros-fondo-global {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+}
+
+.nosotros-fondo-img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    z-index: -2;
+    pointer-events: none;
+}
+
+.nosotros-fondo-global::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(255, 255, 255, 0.65);
+    z-index: -1;
+    pointer-events: none;
+}
+
+.nosotros-fondo-global .seccion {
+    background: transparent !important;
+    position: relative;
+}
+
+.nosotros-fondo-global .contenedor {
+    position: relative;
+}
+
+.nosotros-historia-contenido {
+    width: 100%;
+    min-height: 180px;
+    display: flex;
+    align-items: center;
+}
+
+.nosotros-historia-contenido .nosotros-texto {
+    width: 100%;
+    padding: 25px;
 }
 
 .valores {
@@ -292,6 +457,23 @@ body {
     padding: 25px;
     background-color: var(--celeste);
     border-radius: 10px;
+    transition: transform 0.35s ease, box-shadow 0.35s ease;
+    animation: aparecerArriba 0.8s ease both;
+}
+
+.valor:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 10px 25px rgba(24, 59, 99, 0.13);
+}
+
+.valor-imagen {
+    display: block;
+    width: 100%;
+    height: 170px;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 10px;
+    margin-bottom: 15px;
 }
 
 /* =====================================
@@ -308,12 +490,57 @@ body {
     padding: 25px;
     background-color: var(--verde);
     border-radius: 10px;
+    transition: transform 0.35s ease, box-shadow 0.35s ease;
+    animation: aparecerArriba 0.8s ease both;
 }
 
 .accesibilidad-item h2 {
     color: var(--azul-oscuro);
     font-size: 21px;
     margin-bottom: 8px;
+}
+
+.accesibilidad-item:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 10px 25px rgba(24, 59, 99, 0.13);
+}
+
+.beneficio {
+    background-color: var(--blanco);
+    padding: 22px;
+    border: 1px solid var(--borde);
+    border-radius: 10px;
+    transition: transform 0.35s ease, box-shadow 0.35s ease;
+    animation: aparecerArriba 0.8s ease both;
+}
+
+.beneficio:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(24, 59, 99, 0.13);
+}
+
+.beneficio img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 10px;
+    margin-bottom: 18px;
+}
+
+.beneficio:nth-child(2),
+.valor:nth-child(2),
+.accesibilidad-item:nth-child(2) {
+    animation-delay: 0.15s;
+}
+
+.beneficio:nth-child(3),
+.valor:nth-child(3),
+.accesibilidad-item:nth-child(3) {
+    animation-delay: 0.3s;
+}
+
+.accesibilidad-item:nth-child(4) {
+    animation-delay: 0.45s;
 }
 
 /* =====================================
@@ -326,6 +553,7 @@ body {
     display: flex;
     flex-direction: column;
     gap: 18px;
+    animation: aparecerArriba 0.8s ease both;
 }
 
 .campo {
@@ -348,332 +576,11 @@ body {
     background-color: var(--blanco);
     border: 1px solid #718096;
     border-radius: 7px;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
 }
 
 .campo textarea {
     resize: vertical;
-}
-
-.formulario .boton {
-    align-self: flex-start;
-}
-
-/* =====================================
-   PIE DE PÁGINA
-===================================== */
-
-.pie-pagina {
-    background-color: var(--azul-oscuro);
-    color: var(--blanco);
-    padding: 25px 0;
-    text-align: center;
-}
-
-/* =====================================
-   FOCO DEL TECLADO
-===================================== */
-
-a:focus-visible,
-button:focus-visible,
-input:focus-visible,
-textarea:focus-visible {
-    outline: 3px solid #C06A00;
-    outline-offset: 4px;
-}
-
-/* =====================================
-   DISEÑO RESPONSIVE
-===================================== */
-
-@media (max-width: 768px) {
-
-    .encabezado-contenido {
-        flex-direction: column;
-    }
-
-    .menu {
-        justify-content: center;
-        gap: 15px;
-    }
-
-    .portada-contenido {
-        flex-direction: column;
-    }
-
-    .portada h1 {
-        font-size: 32px;
-    }
-
-    .beneficios,
-    .cursos-contenedor,
-    .valores,
-    .accesibilidad-lista {
-        grid-template-columns: 1fr;
-    }
-
-    .titulo-seccion h1,
-    .titulo-seccion h2 {
-        font-size: 27px;
-    }
-}
-
-@media (prefers-reduced-motion: reduce) {
-
-    html {
-        scroll-behavior: auto;
-    }
-}
-
-
-/* =====================================
-   ANIMACIONES GENERALES
-===================================== */
-
-/* Aparición desde abajo */
-
-@keyframes aparecerArriba {
-    from {
-        opacity: 0;
-        transform: translateY(35px);
-    }
-
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-/* Aparición desde la izquierda */
-
-@keyframes aparecerIzquierda {
-    from {
-        opacity: 0;
-        transform: translateX(-40px);
-    }
-
-    to {
-        opacity: 1;
-        transform: translateX(0);
-    }
-}
-
-/* Aparición desde la derecha */
-
-@keyframes aparecerDerecha {
-    from {
-        opacity: 0;
-        transform: translateX(40px);
-    }
-
-    to {
-        opacity: 1;
-        transform: translateX(0);
-    }
-}
-
-/* Aparición suave */
-
-@keyframes aparecer {
-    from {
-        opacity: 0;
-    }
-
-    to {
-        opacity: 1;
-    }
-}
-
-/* Movimiento flotante */
-
-@keyframes flotar {
-    0%, 100% {
-        transform: translateY(0);
-    }
-
-    50% {
-        transform: translateY(-8px);
-    }
-}
-
-/* =====================================
-   ENCABEZADO
-===================================== */
-
-.encabezado {
-    animation: aparecer 0.8s ease;
-}
-
-.logo {
-    transition: transform 0.3s ease;
-}
-
-.logo:hover {
-    transform: scale(1.05);
-}
-
-.menu li {
-    animation: aparecerArriba 0.6s ease both;
-}
-
-.menu li:nth-child(1) {
-    animation-delay: 0.1s;
-}
-
-.menu li:nth-child(2) {
-    animation-delay: 0.2s;
-}
-
-.menu li:nth-child(3) {
-    animation-delay: 0.3s;
-}
-
-.menu li:nth-child(4) {
-    animation-delay: 0.4s;
-}
-
-.menu li:nth-child(5) {
-    animation-delay: 0.5s;
-}
-
-.menu a {
-    transition: color 0.3s ease;
-}
-
-/* =====================================
-   PORTADA
-===================================== */
-
-.portada-texto {
-    animation: aparecerIzquierda 0.9s ease both;
-}
-
-.portada-imagen {
-    animation: aparecerDerecha 0.9s ease both;
-}
-
-.portada-imagen img {
-    transition: transform 0.5s ease;
-}
-
-.portada-imagen img:hover {
-    transform: scale(1.03);
-}
-
-/* =====================================
-   TÍTULOS Y SECCIONES
-===================================== */
-
-.titulo-seccion {
-    animation: aparecerArriba 0.8s ease both;
-}
-
-.nosotros-portada {
-    animation: aparecer 0.9s ease;
-}
-
-/* =====================================
-   TARJETAS
-===================================== */
-
-.tarjeta-curso,
-.beneficio,
-.valor,
-.accesibilidad-item {
-    transition:
-        transform 0.35s ease,
-        box-shadow 0.35s ease,
-        border-color 0.35s ease;
-
-    animation: aparecerArriba 0.8s ease both;
-}
-
-.tarjeta-curso:hover,
-.beneficio:hover,
-.valor:hover,
-.accesibilidad-item:hover {
-    transform: translateY(-8px);
-    box-shadow: 0 10px 25px rgba(24, 59, 99, 0.13);
-    border-color: var(--azul);
-}
-
-.tarjeta-curso:nth-child(2),
-.beneficio:nth-child(2),
-.valor:nth-child(2),
-.accesibilidad-item:nth-child(2) {
-    animation-delay: 0.15s;
-}
-
-.tarjeta-curso:nth-child(3),
-.beneficio:nth-child(3),
-.valor:nth-child(3),
-.accesibilidad-item:nth-child(3) {
-    animation-delay: 0.3s;
-}
-
-.tarjeta-curso:nth-child(4),
-.accesibilidad-item:nth-child(4) {
-    animation-delay: 0.45s;
-}
-
-/* =====================================
-   ICONOS
-===================================== */
-
-.curso-icono {
-    display: inline-block;
-    transition: transform 0.4s ease;
-}
-
-.tarjeta-curso:hover .curso-icono {
-    transform: scale(1.2) rotate(8deg);
-}
-
-/* =====================================
-   BOTONES
-===================================== */
-
-.boton {
-    transition:
-        transform 0.3s ease,
-        background-color 0.3s ease,
-        box-shadow 0.3s ease;
-}
-
-.boton:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 7px 15px rgba(24, 59, 99, 0.2);
-}
-
-.boton:active {
-    transform: scale(0.97);
-}
-
-/* =====================================
-   ENLACES DE CURSOS
-===================================== */
-
-.tarjeta-curso a {
-    transition: color 0.3s ease;
-}
-
-.tarjeta-curso a:hover {
-    color: var(--azul-oscuro);
-    text-decoration-thickness: 2px;
-}
-
-/* =====================================
-   FORMULARIO
-===================================== */
-
-.formulario {
-    animation: aparecerArriba 0.8s ease both;
-}
-
-.campo input,
-.campo textarea {
-    transition:
-        border-color 0.3s ease,
-        box-shadow 0.3s ease;
 }
 
 .campo input:focus,
@@ -682,134 +589,36 @@ textarea:focus-visible {
     box-shadow: 0 0 0 3px rgba(36, 85, 138, 0.15);
 }
 
-/* =====================================
-   PIE DE PÁGINA
-===================================== */
+.formulario .boton {
+    align-self: flex-start;
+}
 
-.pie-pagina {
-    animation: aparecer 1s ease;
+.mensaje-ayuda {
+    margin-bottom: 20px;
+}
+
+.mensaje-formulario {
+    padding: 15px;
+    border-radius: 10px;
+    font-weight: 600;
+}
+
+.mensaje-formulario.error {
+    background-color: #fff0f0;
+    color: #a32020;
+    border: 1px solid #d93636;
+}
+
+.mensaje-formulario.exito {
+    background-color: #edf8ee;
+    color: #216b35;
+    border: 1px solid #39864d;
 }
 
 /* =====================================
-   ACCESIBILIDAD:
-   RESPETAR MOVIMIENTO REDUCIDO
+   SELECTOR DE IDIOMA
 ===================================== */
 
-@media (prefers-reduced-motion: reduce) {
-
-    *,
-    *::before,
-    *::after {
-        animation-duration: 0.01ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: 0.01ms !important;
-        scroll-behavior: auto !important;
-    }
-
-}
-
-/* =====================================
-   FOOTER COMPLETO
-===================================== */
-
-.pie-pagina {
-    background-color: var(--azul-oscuro);
-    color: var(--blanco);
-    padding: 55px 0 0;
-    animation: aparecer 1s ease;
-}
-
-/* DISTRIBUCIÓN DE COLUMNAS */
-
-.footer-contenido {
-    display: grid;
-    grid-template-columns: 1.5fr 1fr 1.3fr 1fr;
-    gap: 35px;
-    padding-bottom: 40px;
-}
-
-/* TÍTULOS */
-
-.footer-columna h2 {
-    font-size: 19px;
-    margin-bottom: 18px;
-    color: var(--blanco);
-}
-
-/* DESCRIPCIÓN */
-
-.footer-columna p {
-    color: #D6E3F1;
-    font-size: 14px;
-    line-height: 1.8;
-}
-
-/* LISTAS */
-
-.footer-columna ul {
-    list-style: none;
-}
-
-.footer-columna li {
-    margin-bottom: 10px;
-}
-
-/* ENLACES */
-
-.footer-columna a {
-    color: #D6E3F1;
-    font-size: 14px;
-    text-decoration: none;
-    transition: color 0.3s ease,
-                padding-left 0.3s ease;
-}
-
-.footer-columna a:hover {
-    color: #FFFFFF;
-    padding-left: 6px;
-    text-decoration: underline;
-}
-
-/* PARTE INFERIOR */
-
-.footer-inferior {
-    border-top: 1px solid #45617F;
-    padding: 20px 0;
-    text-align: center;
-}
-
-.footer-inferior p {
-    font-size: 13px;
-    color: #D6E3F1;
-    margin: 4px 0;
-}
-
-/* RESPONSIVE */
-
-@media (max-width: 768px) {
-
-    .footer-contenido {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 30px;
-    }
-
-}
-
-@media (max-width: 480px) {
-
-    .footer-contenido {
-        grid-template-columns: 1fr;
-        gap: 25px;
-    }
-
-    .footer-columna {
-        text-align: center;
-    }
-
-}
-
-
-/* SELECTOR DE IDIOMA */
 .selector-idioma {
     display: flex;
     align-items: center;
@@ -835,27 +644,20 @@ textarea:focus-visible {
     transition: 0.3s ease;
 }
 
-/* CUANDO PASAMOS EL MOUSE */
 .selector-idioma select:hover {
     border-color: #555555;
     background-color: #f5f5f5;
 }
 
-/* CUANDO SE SELECCIONA */
 .selector-idioma select:focus-visible {
     outline: 2px solid #2563eb;
     outline-offset: 3px;
     border-color: #2563eb;
 }
 
-.formulario input:focus-visible,
-.formulario textarea:focus-visible,
-.formulario button:focus-visible {
-    outline: 3px solid #2563eb;
-    outline-offset: 3px;
-}
-
-/* FORMATOS REGIONALES */
+/* =====================================
+   FORMATOS REGIONALES
+===================================== */
 
 .formatos-grid {
     display: grid;
@@ -880,299 +682,574 @@ textarea:focus-visible {
     font-weight: 600;
 }
 
-@media (max-width: 600px) {
-    .formatos-grid {
-        grid-template-columns: 1fr;
-    }
+/* =====================================
+   FOOTER
+===================================== */
+
+.pie-pagina {
+    background-color: var(--azul-oscuro);
+    color: var(--blanco);
+    padding: 55px 0 0;
+    animation: aparecer 1s ease;
 }
 
-/* MENSAJES DEL FORMULARIO */
-
-.mensaje-ayuda {
-    margin-bottom: 20px;
+.footer-contenido {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1.3fr 1fr;
+    gap: 35px;
+    padding-bottom: 40px;
 }
 
-.mensaje-formulario {
-    padding: 15px;
-    border-radius: 10px;
-    font-weight: 600;
-}
-
-.mensaje-formulario.error {
-    background-color: #fff0f0;
-    color: #a32020;
-    border: 1px solid #d93636;
-}
-
-.mensaje-formulario.exito {
-    background-color: #edf8ee;
-    color: #216b35;
-    border: 1px solid #39864d;
-}
-
-/* FOCO DEL FORMULARIO */
-
-.formulario input:focus-visible,
-.formulario textarea:focus-visible,
-.formulario button:focus-visible {
-    outline: 3px solid #2563eb;
-    outline-offset: 3px;
-}
-
-/* IMÁGENES DE BENEFICIOS */
-
-.beneficio img {
-    width: 100%;
-    height: 180px;
-    object-fit: cover;
-    border-radius: 10px;
+.footer-columna h2 {
+    font-size: 19px;
     margin-bottom: 18px;
+    color: var(--blanco);
 }
 
-/* EFECTO AL PASAR EL CURSOR */
-
-.beneficio {
-    transition: transform 0.3s ease;
+.footer-columna p {
+    color: #D6E3F1;
+    font-size: 14px;
+    line-height: 1.8;
 }
 
-.beneficio:hover {
-    transform: translateY(-5px);
+.footer-columna ul {
+    list-style: none;
 }
 
-/* ANIMACIONES REDUCIDAS */
-
-@media (prefers-reduced-motion: reduce) {
-    .beneficio {
-        transition: none;
-    }
-
-    .beneficio:hover {
-        transform: none;
-    }
+.footer-columna li {
+    margin-bottom: 10px;
 }
 
-/* IMAGEN DE FONDO DE LAS TARJETAS */
+.footer-columna a {
+    color: #D6E3F1;
+    font-size: 14px;
+    text-decoration: none;
+    transition: color 0.3s ease, padding-left 0.3s ease;
+}
 
-.tarjeta-curso {
-    position: relative;
-    overflow: hidden;
-    min-height: 300px;
+.footer-columna a:hover {
+    color: #FFFFFF;
+    padding-left: 6px;
+    text-decoration: underline;
+}
+
+.footer-inferior {
+    border-top: 1px solid #45617F;
+    padding: 20px 0;
+    text-align: center;
+}
+
+.footer-inferior p {
+    font-size: 13px;
+    color: #D6E3F1;
+    margin: 4px 0;
+}
+
+/* =====================================
+   RESUMEN DEL PEDIDO
+===================================== */
+
+.resumen-pedido {
+    max-width: 750px;
+    margin: 30px auto;
+    padding: 25px;
+    border: 1px solid var(--borde);
+    border-radius: 12px;
+    background: var(--celeste);
+}
+
+.resumen-pedido h2 {
+    margin-bottom: 12px;
+    color: var(--azul-oscuro);
+}
+
+.lista-resumen {
     display: flex;
     flex-direction: column;
-    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 20px;
 }
 
-/* LA IMAGEN OCUPA TODA LA TARJETA */
-
-.curso-imagen {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    margin: 0;
-    z-index: 0;
-}
-
-.curso-imagen img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    opacity: 0.65;
-
-    /* DIFUMINAR LOS BORDES */
-    -webkit-mask-image: radial-gradient(
-        ellipse at center,
-        black 45%,
-        transparent 100%
-    );
-
-    mask-image: radial-gradient(
-        ellipse at center,
-        black 45%,
-        transparent 100%
-    );
-}
-
-/* DEGRADADO BLANCO DETRÁS DE LOS TEXTOS */
-
-.tarjeta-curso::after {
-    content: "";
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    width: 100%;
-    height: 65%;
-    background: linear-gradient(
-        to bottom,
-        transparent,
-        white 45%
-    );
-    z-index: 1;
-    pointer-events: none;
-}
-
-/* TEXTOS POR ENCIMA DE LA IMAGEN */
-
-.tarjeta-curso h2,
-.tarjeta-curso p,
-.tarjeta-curso a {
-    position: relative;
-    z-index: 2;
-}
-
-
-/* ==========================================
-   PORTADA DE NOSOTROS
-========================================== */
-
-.nosotros-portada {
-    position: relative;
-    overflow: hidden;
-}
-
-/* Imagen de fondo de la portada */
-.nosotros-portada-img {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: center;
-    z-index: 0;
-}
-
-/* Capa para mejorar la lectura */
-.nosotros-portada::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(
-        90deg,
-        rgba(255, 255, 255, 0.95),
-        rgba(255, 255, 255, 0.75),
-        rgba(255, 255, 255, 0.30)
-    );
-    z-index: 1;
-    pointer-events: none;
-}
-
-/* Texto encima de la imagen */
-.nosotros-portada .contenedor {
-    position: relative;
-    z-index: 2;
-}
-
-
-/* ==========================================
-   FONDO GLOBAL
-   DESDE HISTORIA HASTA COMPROMISO
-========================================== */
-
-.nosotros-fondo-global {
-    position: relative;
-    isolation: isolate;
-    overflow: hidden;
-}
-
-/* Imagen que cubre todo el fondo de las secciones */
-.nosotros-fondo-img {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: center;
-    z-index: -2;
-    pointer-events: none;
-}
-
-/* Capa translúcida sobre el fondo */
-.nosotros-fondo-global::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: rgba(255, 255, 255, 0.65);
-    z-index: -1;
-    pointer-events: none;
-}
-
-/* Quitamos los fondos individuales de las secciones */
-.nosotros-fondo-global .seccion {
-    background: transparent !important;
-    position: relative;
-}
-
-/* Los contenedores mantienen su contenido por encima */
-.nosotros-fondo-global .contenedor {
-    position: relative;
-}
-
-
-/* ==========================================
-   NUESTRA HISTORIA
-========================================== */
-
-.nosotros-historia-contenido {
-    width: 100%;
-    min-height: 180px;
+.producto-resumen {
     display: flex;
+    justify-content: space-between;
     align-items: center;
+    gap: 15px;
+    padding: 15px;
+    border-radius: 8px;
+    background: white;
 }
 
-/* Texto de nuestra historia */
-.nosotros-historia-contenido .nosotros-texto {
-    width: 100%;
+.producto-resumen h3 {
+    margin-bottom: 8px;
+}
+
+.producto-resumen p {
+    margin: 5px 0;
+}
+
+.total-resumen {
+    margin-top: 20px;
+    padding-top: 15px;
+    border-top: 1px solid var(--borde);
+    text-align: right;
+    color: var(--azul-oscuro);
+}
+
+/* =====================================
+   PÁGINA 404
+===================================== */
+
+.pagina-404 {
+    min-height: 70vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 30px 20px;
+}
+
+.pagina-404 h1 {
+    font-size: 100px;
+    color: var(--azul);
+}
+
+.pagina-404 h2 {
+    color: var(--azul-oscuro);
+    margin: 10px 0;
+}
+
+.pagina-404 p {
+    color: var(--gris);
+    max-width: 500px;
+    line-height: 1.6;
+}
+
+.pagina-404 button {
+    background-color: var(--azul);
+    color: white;
+    border: none;
+    padding: 12px 22px;
+    border-radius: 6px;
+    cursor: pointer;
+    margin-top: 15px;
+}
+
+.pagina-404 button:hover {
+    background-color: var(--azul-oscuro);
+}
+
+/* =====================================
+   ADMINISTRACIÓN DE CURSOS
+===================================== */
+
+.administracion-cursos {
+    width: 90%;
+    max-width: 1150px;
+    margin: 45px auto;
+    animation: aparecer 0.5s ease;
+}
+
+.administracion-cursos > h1 {
+    color: var(--azul-oscuro);
+    font-size: 32px;
+    margin-bottom: 8px;
+}
+
+.administracion-cursos > p {
+    color: var(--gris);
+    margin-bottom: 30px;
+}
+
+.administracion-cursos h2,
+.administracion-cursos h3 {
+    color: var(--azul-oscuro);
+}
+
+/* FORMULARIOS DE ADMINISTRACIÓN */
+
+.administracion-cursos form {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
     padding: 25px;
+    margin-top: 15px;
+    background: var(--blanco);
+    border: 1px solid var(--borde);
+    border-radius: 14px;
+    box-shadow: 0 5px 18px rgba(24, 59, 99, 0.07);
 }
 
+.administracion-cursos form > div {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
 
-/* ==========================================
-   IMÁGENES DE LAS TARJETAS
-   MISIÓN - VISIÓN - COMPROMISO
-========================================== */
+.administracion-cursos label {
+    font-weight: bold;
+    color: var(--texto);
+}
 
-.valor-imagen {
+.administracion-cursos input,
+.administracion-cursos select,
+.administracion-cursos textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #AAB8C7;
+    border-radius: 8px;
+    background: white;
+    color: var(--texto);
+    font: inherit;
+}
+
+.administracion-cursos textarea {
+    min-height: 110px;
+    resize: vertical;
+}
+
+/* BOTONES GENERALES DE ADMINISTRACIÓN */
+
+.administracion-cursos button {
+    padding: 11px 17px;
+    border: none;
+    border-radius: 8px;
+    background: var(--azul);
+    color: white;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.administracion-cursos button:hover:not(:disabled) {
+    background: var(--azul-oscuro);
+    transform: translateY(-2px);
+}
+
+.administracion-cursos button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.administracion-cursos button[type="button"] {
+    background: #64748B;
+}
+
+.administracion-cursos button[type="button"]:hover:not(:disabled) {
+    background: #475569;
+}
+
+.administracion-cursos input[type="text"] {
+    max-width: 100%;
+}
+
+.administracion-cursos hr {
+    border: 0;
+    border-top: 1px solid var(--borde);
+    margin: 30px 0;
+}
+
+/* ARTÍCULOS GENERALES DE ADMINISTRACIÓN */
+
+.administracion-cursos article:not(.tarjeta-admin) {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 22px;
+    background: white;
+    border: 1px solid var(--borde);
+    border-radius: 13px;
+    box-shadow: 0 4px 15px rgba(24, 59, 99, 0.06);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.administracion-cursos article:not(.tarjeta-admin):hover {
+    transform: translateY(-4px);
+    box-shadow: 0 9px 22px rgba(24, 59, 99, 0.12);
+}
+
+.administracion-cursos article:not(.tarjeta-admin) h3 {
+    font-size: 21px;
+}
+
+.administracion-cursos article:not(.tarjeta-admin) p {
+    color: var(--gris);
+}
+
+.administracion-cursos article:not(.tarjeta-admin) img {
+    width: 100%;
+    max-width: 280px;
+    height: 175px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.administracion-cursos article:not(.tarjeta-admin) div {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+/* MENSAJES DE ADMINISTRACIÓN */
+
+.administracion-cursos [role="status"] {
+    padding: 13px;
+    margin-top: 12px;
+    border: 1px solid #39864D;
+    border-radius: 8px;
+    background: #EDF8EE;
+    color: #216B35;
+    font-weight: bold;
+}
+
+.administracion-cursos [role="alert"] {
+    padding: 13px;
+    margin-top: 12px;
+    border: 1px solid #D93636;
+    border-radius: 8px;
+    background: #FFF0F0;
+    color: #A32020;
+    font-weight: bold;
+}
+
+.administracion-cursos > p[role="status"] {
+    text-align: center;
+    padding: 25px;
+    background: var(--celeste);
+    border-color: var(--borde);
+    color: var(--azul-oscuro);
+}
+
+/* =====================================
+   CATÁLOGO DE CURSOS ADMINISTRATIVOS
+===================================== */
+
+.lista-cursos-admin {
+    width: 100%;
+    margin-top: 30px;
+}
+
+.lista-cursos-admin > h2 {
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.rejilla-cursos-admin {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 20px;
+    width: 100%;
+}
+
+.tarjeta-admin {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    overflow: hidden;
+    background: var(--blanco);
+    border: 1px solid var(--borde);
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(24, 59, 99, 0.08);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.tarjeta-admin:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 9px 22px rgba(24, 59, 99, 0.12);
+}
+
+.tarjeta-admin img {
     display: block;
     width: 100%;
-    height: 170px;
+    height: 155px;
     object-fit: cover;
-    object-position: center;
-    border-radius: 10px;
+}
+
+/* CONTENIDO CENTRADO DE LAS TARJETAS */
+
+.contenido-tarjeta-admin {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    flex: 1;
+    gap: 10px;
+    padding: 16px;
+    text-align: center;
+}
+
+.contenido-tarjeta-admin h3 {
+    width: 100%;
+    font-size: 19px;
+    color: var(--azul-oscuro);
+    text-align: center;
+}
+
+.contenido-tarjeta-admin p {
+    width: 100%;
+    color: var(--gris);
+    font-size: 14px;
+    text-align: center;
+}
+
+.categoria-admin {
+    color: var(--azul) !important;
+    font-weight: bold;
+}
+
+/* PRECIO Y DISPONIBILIDAD */
+
+.datos-curso-admin {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    width: 100%;
+    gap: 12px;
+    font-size: 14px;
+    text-align: center;
+}
+
+.datos-curso-admin span,
+.datos-curso-admin strong {
+    text-align: center;
+}
+
+.datos-curso-admin strong {
+    color: var(--azul-oscuro);
+}
+
+/* BOTONES CENTRADOS EN DOS COLUMNAS */
+
+.acciones-tarjeta-admin {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    gap: 10px;
+    margin-top: auto;
+    padding-top: 12px;
+}
+
+.acciones-tarjeta-admin button {
+    display: block;
+    flex: 0 1 calc(50% - 5px);
+    width: calc(50% - 5px);
+    min-width: 0;
+    max-width: 150px;
+    padding: 10px 6px;
+    font-size: 13px;
+    text-align: center;
+}
+
+/* =====================================
+   BUSCADOR DEL CATÁLOGO
+===================================== */
+
+.filtro-cursos-admin {
+    margin: 25px 0;
+}
+
+.encabezado-catalogo {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
     margin-bottom: 15px;
 }
 
-
-/* ==========================================
-   ADAPTACIÓN PARA CELULARES
-========================================== */
-
-@media (max-width: 768px) {
-
-    /* Portada */
-    .nosotros-portada-img {
-        object-position: center;
-    }
-
-    .nosotros-portada::after {
-        background: rgba(255, 255, 255, 0.75);
-    }
-
-    /* Nuestra historia */
-    .nosotros-historia-contenido {
-        min-height: 200px;
-    }
-
-    .nosotros-historia-contenido .nosotros-texto {
-        padding: 15px;
-    }
-
-    /* Imágenes de las tarjetas */
-    .valor-imagen {
-        height: 150px;
-    }
-
+.encabezado-catalogo h2 {
+    color: var(--azul-oscuro);
 }
+
+.encabezado-catalogo p {
+    color: var(--gris);
+    font-size: 14px;
+}
+
+.buscador-cursos-admin {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    max-width: 450px;
+}
+
+.buscador-cursos-admin label {
+    font-weight: bold;
+    color: var(--texto);
+}
+
+.buscador-cursos-admin input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--borde);
+    border-radius: 8px;
+    font: inherit;
+}
+
+/* BOTONES DE ADMINISTRACIÓN */
+
+.acciones-administracion {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 25px 0;
+}
+
+/* =====================================
+   MODAL DE ADMINISTRACIÓN
+===================================== */
+
+.fondo-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    background: rgba(15, 35, 58, 0.65);
+}
+
+.contenido-modal {
+    position: relative;
+    width: 100%;
+    max-width: 650px;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 30px;
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.2);
+}
+
+.contenido-modal > h2 {
+    margin-bottom: 20px;
+    color: var(--azul-oscuro);
+}
+
+.cerrar-modal {
+    position: absolute;
+    top: 12px;
+    right: 15px;
+    padding: 5px 12px !important;
+    background: transparent !important;
+    color: var(--azul-oscuro) !important;
+    font-size: 28px !important;
+}
+
+.contenido-modal form {
+    grid-template-columns: 1fr;
+}
+
 /* =====================================
    VENTANA DE VIDEOS DE CURSOS
 ===================================== */
@@ -1182,24 +1259,19 @@ textarea:focus-visible {
     inset: 0;
     z-index: 3000;
     background: rgba(0, 0, 0, 0.75);
-
     display: flex;
     align-items: center;
     justify-content: center;
-
     padding: 20px;
 }
 
 .contenido-modal-video {
     background: white;
     color: var(--texto);
-
     width: 700px;
     max-width: 100%;
-
     padding: 25px;
     border-radius: 15px;
-
     box-shadow: 0 5px 25px rgba(0, 0, 0, 0.3);
 }
 
@@ -1244,15 +1316,9 @@ textarea:focus-visible {
     border-radius: 7px;
 }
 
-@media (max-width: 600px) {
-    .contenido-modal-video {
-        padding: 15px;
-    }
-
-    .cabecera-modal-video h2 {
-        font-size: 18px;
-    }
-}
+/* =====================================
+   BOTÓN EXPLORAR
+===================================== */
 
 .boton-explorar {
     display: inline-block;
@@ -1273,631 +1339,10 @@ textarea:focus-visible {
     background: var(--azul-oscuro);
 }
 
-
-/* RESUMEN DEL PEDIDO */
-
-.resumen-pedido {
-    max-width: 750px;
-    margin: 30px auto;
-    padding: 25px;
-    border: 1px solid #DCE5EF;
-    border-radius: 12px;
-    background: #EAF3FC;
-}
-
-.resumen-pedido h2 {
-    margin-bottom: 12px;
-    color: #183B63;
-}
-
-.lista-resumen {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-    margin-top: 20px;
-}
-
-.producto-resumen {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 15px;
-    padding: 15px;
-    border-radius: 8px;
-    background: white;
-}
-
-.producto-resumen h3 {
-    margin-bottom: 8px;
-}
-
-.producto-resumen p {
-    margin: 5px 0;
-}
-
-.total-resumen {
-    margin-top: 20px;
-    padding-top: 15px;
-    border-top: 1px solid #DCE5EF;
-    text-align: right;
-    color: #183B63;
-}
-
-@media (max-width: 500px) {
-
-    .producto-resumen {
-        flex-direction: column;
-        align-items: flex-start;
-    }
-
-}
-
-
-/* PAGINA ERROR 404 */
-
-.pagina-404 {
-    min-height: 70vh;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
-    padding: 30px 20px;
-}
-
-.pagina-404 h1 {
-    font-size: 100px;
-    color: var(--azul);
-    margin: 0;
-}
-
-.pagina-404 h2 {
-    color: var(--azul-oscuro);
-    margin: 10px 0;
-}
-
-.pagina-404 p {
-    color: var(--gris);
-    max-width: 500px;
-    line-height: 1.6;
-}
-
-.pagina-404 button {
-    background-color: var(--azul);
-    color: white;
-    border: none;
-    padding: 12px 22px;
-    border-radius: 6px;
-    cursor: pointer;
-    margin-top: 15px;
-}
-
-.pagina-404 button:hover {
-    background-color: var(--azul-oscuro);
-}
-
-
 /* =====================================
-   ADMINISTRACIÓN DE CURSOS
+   CARRITO DE COMPRAS
 ===================================== */
 
-.administracion-cursos {
-    width: 90%;
-    max-width: 1150px;
-    margin: 45px auto;
-    animation: aparecer 0.5s ease;
-}
-
-.administracion-cursos > h1 {
-    color: var(--azul-oscuro);
-    font-size: 32px;
-    margin-bottom: 8px;
-}
-
-.administracion-cursos > p {
-    color: var(--gris);
-    margin-bottom: 30px;
-}
-
-.administracion-cursos h2,
-.administracion-cursos h3 {
-    color: var(--azul-oscuro);
-}
-
-.administracion-cursos section {
-    margin-bottom: 25px;
-}
-
-/* FORMULARIO */
-
-.administracion-cursos form {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 16px;
-    padding: 25px;
-    margin-top: 15px;
-    background: var(--blanco);
-    border: 1px solid var(--borde);
-    border-radius: 14px;
-    box-shadow: 0 5px 18px rgba(24, 59, 99, 0.07);
-}
-
-.administracion-cursos form > div {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-}
-
-.administracion-cursos label {
-    font-weight: bold;
-    color: var(--texto);
-}
-
-.administracion-cursos input,
-.administracion-cursos select,
-.administracion-cursos textarea {
-    width: 100%;
-    padding: 12px;
-    border: 1px solid #AAB8C7;
-    border-radius: 8px;
-    background: white;
-    color: var(--texto);
-    font: inherit;
-}
-
-.administracion-cursos textarea {
-    min-height: 110px;
-    resize: vertical;
-}
-
-/* BOTONES */
-
-.administracion-cursos button {
-    padding: 11px 17px;
-    border: none;
-    border-radius: 8px;
-    background: var(--azul);
-    color: white;
-    font-size: 15px;
-    font-weight: bold;
-    cursor: pointer;
-    transition: background 0.2s ease, transform 0.2s ease;
-}
-
-.administracion-cursos button:hover:not(:disabled) {
-    background: var(--azul-oscuro);
-    transform: translateY(-2px);
-}
-
-.administracion-cursos button:disabled {
-    opacity: 0.6;
-    cursor: not-allowed;
-}
-
-.administracion-cursos button[type="button"] {
-    background: #64748B;
-}
-
-.administracion-cursos button[type="button"]:hover:not(:disabled) {
-    background: #475569;
-}
-
-/* BUSCADOR Y CATEGORÍAS */
-
-.administracion-cursos input[type="text"] {
-    max-width: 100%;
-}
-
-.administracion-cursos hr {
-    border: 0;
-    border-top: 1px solid var(--borde);
-    margin: 30px 0;
-}
-
-/* TARJETAS DE CURSOS */
-
-.administracion-cursos article {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    padding: 22px;
-    background: white;
-    border: 1px solid var(--borde);
-    border-radius: 13px;
-    box-shadow: 0 4px 15px rgba(24, 59, 99, 0.06);
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
-}
-
-.administracion-cursos article:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 9px 22px rgba(24, 59, 99, 0.12);
-}
-
-.administracion-cursos article h3 {
-    font-size: 21px;
-}
-
-.administracion-cursos article p {
-    color: var(--gris);
-}
-
-.administracion-cursos article img {
-    width: 100%;
-    max-width: 280px;
-    height: 175px;
-    object-fit: cover;
-    border-radius: 10px;
-}
-
-.administracion-cursos article div {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    margin-top: 10px;
-}
-
-/* MENSAJES */
-
-.administracion-cursos [role="status"] {
-    padding: 13px;
-    margin-top: 12px;
-    border: 1px solid #39864D;
-    border-radius: 8px;
-    background: #EDF8EE;
-    color: #216B35;
-    font-weight: bold;
-}
-
-.administracion-cursos [role="alert"] {
-    padding: 13px;
-    margin-top: 12px;
-    border: 1px solid #D93636;
-    border-radius: 8px;
-    background: #FFF0F0;
-    color: #A32020;
-    font-weight: bold;
-}
-
-/* CARGA */
-
-.administracion-cursos > p[role="status"] {
-    text-align: center;
-    padding: 25px;
-    background: var(--celeste);
-    border-color: var(--borde);
-    color: var(--azul-oscuro);
-}
-
-/* RESPONSIVE */
-
-@media (max-width: 700px) {
-    .administracion-cursos form {
-        grid-template-columns: 1fr;
-        padding: 18px;
-    }
-
-    .administracion-cursos > h1 {
-        font-size: 26px;
-    }
-
-    .administracion-cursos article div {
-        flex-direction: column;
-    }
-
-    .administracion-cursos article button {
-        width: 100%;
-    }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .administracion-cursos article,
-    .administracion-cursos button {
-        transition: none;
-    }
-
-    .administracion-cursos article:hover,
-    .administracion-cursos button:hover {
-        transform: none;
-    }
-}
-
-
-/* =====================================
-   TARJETAS DE ADMINISTRACIÓN DE CURSOS
-===================================== */
-
-.lista-cursos-admin {
-    margin-top: 30px;
-}
-
-.lista-cursos-admin > h2 {
-    margin-bottom: 20px;
-}
-
-.rejilla-cursos-admin {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-    gap: 20px;
-}
-
-.tarjeta-admin {
-    display: flex;
-    flex-direction: column;
-    overflow: hidden;
-    background: var(--blanco);
-    border: 1px solid var(--borde);
-    border-radius: 12px;
-    box-shadow: 0 4px 12px rgba(24, 59, 99, 0.08);
-}
-
-.tarjeta-admin img {
-    width: 100%;
-    height: 155px;
-    object-fit: cover;
-}
-
-.contenido-tarjeta-admin {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    padding: 16px;
-    flex: 1;
-}
-
-.contenido-tarjeta-admin h3 {
-    font-size: 19px;
-    color: var(--azul-oscuro);
-}
-
-.contenido-tarjeta-admin p {
-    color: var(--gris);
-    font-size: 14px;
-}
-
-.categoria-admin {
-    color: var(--azul) !important;
-    font-weight: bold;
-}
-
-.datos-curso-admin {
-    display: flex;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 8px;
-    font-size: 14px;
-}
-
-.datos-curso-admin strong {
-    color: var(--azul-oscuro);
-}
-
-/* ORGANIZACIÓN DE LOS BOTONES DE CADA CURSO */
-.acciones-tarjeta-admin {
-    display: flex;
-    flex-direction: row;
-    flex-wrap: wrap;
-    justify-content: center;
-    align-items: center;
-    gap: 10px;
-    margin-top: auto;
-    padding-top: 12px;
-}
-
-.acciones-tarjeta-admin button {
-    flex: 0 1 calc(50% - 10px);
-    max-width: 150px;
-    padding: 10px;
-    text-align: center;
-}
-
-.acciones-tarjeta-admin button {
-    flex: 1;
-    padding: 9px 7px;
-    font-size: 13px;
-}
-
-@media (max-width: 550px) {
-    .rejilla-cursos-admin {
-        grid-template-columns: 1fr;
-    }
-}
-
-
-
-/* BUSCADOR DEL CATÁLOGO */
-
-.filtro-cursos-admin {
-    margin: 25px 0;
-}
-
-.encabezado-catalogo {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 10px;
-    margin-bottom: 15px;
-}
-
-.encabezado-catalogo h2 {
-    color: var(--azul-oscuro);
-}
-
-.encabezado-catalogo p {
-    color: var(--gris);
-    font-size: 14px;
-}
-
-.buscador-cursos-admin {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    max-width: 450px;
-}
-
-.buscador-cursos-admin label {
-    font-weight: bold;
-    color: var(--texto);
-}
-
-.buscador-cursos-admin input {
-    width: 100%;
-    padding: 12px;
-    border: 1px solid var(--borde);
-    border-radius: 8px;
-    font: inherit;
-}
-
-
-/* BOTONES DE ADMINISTRACIÓN */
-
-.acciones-administracion {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
-    margin: 25px 0;
-}
-
-/* FONDO DEL MODAL */
-
-.fondo-modal {
-    position: fixed;
-    inset: 0;
-    z-index: 1000;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    padding: 20px;
-    background: rgba(15, 35, 58, 0.65);
-}
-
-/* CONTENIDO DEL MODAL */
-
-.contenido-modal {
-    position: relative;
-    width: 100%;
-    max-width: 650px;
-    max-height: 90vh;
-    overflow-y: auto;
-    padding: 30px;
-    background: white;
-    border-radius: 15px;
-    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.2);
-}
-
-.contenido-modal > h2 {
-    margin-bottom: 20px;
-    color: var(--azul-oscuro);
-}
-
-.cerrar-modal {
-    position: absolute;
-    top: 12px;
-    right: 15px;
-    padding: 5px 12px !important;
-    background: transparent !important;
-    color: var(--azul-oscuro) !important;
-    font-size: 28px !important;
-}
-
-.contenido-modal form {
-    grid-template-columns: 1fr;
-}
-
-@media (max-width: 600px) {
-    .contenido-modal {
-        padding: 22px 16px;
-    }
-
-    .acciones-administracion {
-        flex-direction: column;
-    }
-}
-
-
-.producto-carrito img {
-    width: 100%;
-    max-width: 120px;
-    height: 85px;
-    object-fit: cover;
-    border-radius: 8px;
-}
-
-
-
-.check-compra {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 75px;
-    height: 75px;
-    margin: 20px auto;
-    border-radius: 50%;
-    background: var(--verde);
-    color: #187A42;
-    font-size: 45px;
-    font-weight: bold;
-    animation: aparecerCheck 0.5s ease;
-}
-
-@keyframes aparecerCheck {
-    0% {
-        transform: scale(0) rotate(-45deg);
-        opacity: 0;
-    }
-    70% {
-        transform: scale(1.2);
-        opacity: 1;
-    }
-    100% {
-        transform: scale(1) rotate(0);
-    }
-}
-
-
-/* BURBUJA FLOTANTE DEL CARRITO */
-.carrito-compras {
-    position: fixed;
-    right: 25px;
-    bottom: 25px;
-    z-index: 1000;
-}
-
-/* Botón circular que representa el carrito */
-.carrito-compras > button {
-    width: 65px;
-    height: 65px;
-    border: none;
-    border-radius: 50%;
-    background: var(--azul);
-    color: var(--blanco);
-    font-size: 16px;
-    font-weight: bold;
-    cursor: pointer;
-    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.25);
-    animation: flotarCarrito 3s ease-in-out infinite;
-}
-
-/* Movimiento lento de subida y bajada en el mismo lugar */
-@keyframes flotarCarrito {
-    0%, 100% {
-        transform: translateY(0);
-    }
-    50% {
-        transform: translateY(-12px);
-    }
-}
-
-/* Evita la animación si el usuario prefiere movimiento reducido */
-@media (prefers-reduced-motion: reduce) {
-    .carrito-compras > button {
-        animation: none;
-    }
-}
-
-
-
-/* BURBUJA FLOTANTE DEL CARRITO */
 .carrito-compras {
     position: fixed;
     right: 25px;
@@ -1934,11 +1379,16 @@ textarea:focus-visible {
 }
 
 @keyframes flotarCarrito {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-12px); }
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-12px);
+    }
 }
 
-/* FONDO OSCURO DETRÁS DEL MODAL */
+/* FONDO DEL MODAL DEL CARRITO */
+
 .fondo-modal-carrito {
     position: fixed;
     inset: 0;
@@ -1950,7 +1400,8 @@ textarea:focus-visible {
     background: rgba(0, 0, 0, 0.55);
 }
 
-/* VENTANA CENTRAL DEL CARRITO */
+/* VENTANA DEL CARRITO */
+
 .modal-carrito {
     position: relative;
     width: 100%;
@@ -1969,7 +1420,13 @@ textarea:focus-visible {
     color: var(--azul-oscuro);
 }
 
-/* BOTÓN PARA CERRAR EL MODAL */
+.modal-carrito > h3 {
+    text-align: center;
+    margin: 20px 0;
+}
+
+/* BOTÓN PARA CERRAR EL CARRITO */
+
 .cerrar-carrito {
     position: absolute;
     top: 12px;
@@ -1980,6 +1437,63 @@ textarea:focus-visible {
     font-size: 30px;
     cursor: pointer;
 }
+
+/* PRODUCTOS DEL CARRITO */
+
+.producto-carrito {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 15px 0;
+    border-bottom: 1px solid var(--borde);
+}
+
+.producto-carrito img {
+    width: 100%;
+    max-width: 120px;
+    height: 85px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.controles-carrito {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.controles-carrito button {
+    min-width: 35px;
+    padding: 5px 10px;
+    border: none;
+    border-radius: 6px;
+    background: var(--azul);
+    color: white;
+    font-size: 18px;
+    cursor: pointer;
+}
+
+/* BOTONES DE OPCIONES DE PAGO */
+
+.modal-carrito > button:not(.cerrar-carrito) {
+    display: block;
+    width: 80%;
+    max-width: 280px;
+    margin: 15px auto;
+    padding: 12px 18px;
+    border: none;
+    border-radius: 8px;
+    background: var(--azul);
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.modal-carrito > button:not(.cerrar-carrito):hover {
+    background: var(--azul-oscuro);
+}
+
+/* ANIMACIÓN DEL MODAL */
 
 @keyframes aparecerModal {
     from {
@@ -1992,7 +1506,13 @@ textarea:focus-visible {
     }
 }
 
-/* ANIMACIÓN DEL CHECK DE COMPRA */
+/* CONFIRMACIÓN DE COMPRA */
+
+.compra-exitosa {
+    text-align: center;
+    padding: 20px 0;
+}
+
 .check-compra {
     display: flex;
     align-items: center;
@@ -2009,12 +1529,196 @@ textarea:focus-visible {
 }
 
 @keyframes aparecerCheck {
-    0% { transform: scale(0) rotate(-45deg); opacity: 0; }
-    70% { transform: scale(1.2); opacity: 1; }
-    100% { transform: scale(1) rotate(0); }
+    0% {
+        transform: scale(0) rotate(-45deg);
+        opacity: 0;
+    }
+    70% {
+        transform: scale(1.2);
+        opacity: 1;
+    }
+    100% {
+        transform: scale(1) rotate(0);
+    }
+}
+
+/* =====================================
+   ANIMACIONES GENERALES
+===================================== */
+
+@keyframes aparecerArriba {
+    from {
+        opacity: 0;
+        transform: translateY(35px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes aparecerIzquierda {
+    from {
+        opacity: 0;
+        transform: translateX(-40px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes aparecerDerecha {
+    from {
+        opacity: 0;
+        transform: translateX(40px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes aparecer {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+/* =====================================
+   FOCO DEL TECLADO
+===================================== */
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+    outline: 3px solid #C06A00;
+    outline-offset: 4px;
+}
+
+.formulario input:focus-visible,
+.formulario textarea:focus-visible,
+.formulario button:focus-visible {
+    outline: 3px solid #2563eb;
+    outline-offset: 3px;
+}
+
+/* =====================================
+   DISEÑO RESPONSIVE
+===================================== */
+
+@media (max-width: 768px) {
+
+    .encabezado-contenido {
+        flex-direction: column;
+    }
+
+    .menu {
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .portada-contenido {
+        flex-direction: column;
+    }
+
+    .portada h1 {
+        font-size: 32px;
+    }
+
+    .beneficios,
+    .cursos-contenedor,
+    .valores,
+    .accesibilidad-lista {
+        grid-template-columns: 1fr;
+    }
+
+    .titulo-seccion h1,
+    .titulo-seccion h2 {
+        font-size: 27px;
+    }
+
+    .footer-contenido {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 30px;
+    }
+
+    .nosotros-portada-img {
+        object-position: center;
+    }
+
+    .nosotros-portada::after {
+        background: rgba(255, 255, 255, 0.75);
+    }
+
+    .nosotros-historia-contenido {
+        min-height: 200px;
+    }
+
+    .nosotros-historia-contenido .nosotros-texto {
+        padding: 15px;
+    }
+
+    .valor-imagen {
+        height: 150px;
+    }
+}
+
+@media (max-width: 700px) {
+
+    .administracion-cursos form {
+        grid-template-columns: 1fr;
+        padding: 18px;
+    }
+
+    .administracion-cursos > h1 {
+        font-size: 26px;
+    }
+
+    .administracion-cursos article:not(.tarjeta-admin) div {
+        flex-direction: column;
+    }
+
+    .administracion-cursos article:not(.tarjeta-admin) button {
+        width: 100%;
+    }
+
+    .acciones-tarjeta-admin {
+        flex-direction: row;
+        justify-content: center;
+    }
+
+    .acciones-tarjeta-admin button {
+        width: calc(50% - 5px);
+    }
 }
 
 @media (max-width: 600px) {
+
+    .formatos-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .contenido-modal {
+        padding: 22px 16px;
+    }
+
+    .acciones-administracion {
+        flex-direction: column;
+    }
+
+    .contenido-modal-video {
+        padding: 15px;
+    }
+
+    .cabecera-modal-video h2 {
+        font-size: 18px;
+    }
+
     .modal-carrito {
         padding: 25px 18px;
     }
@@ -2025,26 +1729,386 @@ textarea:focus-visible {
     }
 }
 
+@media (max-width: 500px) {
+
+    .producto-resumen {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .footer-contenido {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    .footer-columna {
+        text-align: center;
+    }
+}
+
+@media (max-width: 550px) {
+
+    .rejilla-cursos-admin {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* =====================================
+   RESPETAR MOVIMIENTO REDUCIDO
+===================================== */
+
+/* CORREGIR ESTILOS DE LOS BOTONES DE LAS TARJETAS */
+
+.administracion-cursos .acciones-tarjeta-admin button[type="button"] {
+    background-color: var(--azul);
+    color: var(--blanco);
+}
+
+.administracion-cursos .acciones-tarjeta-admin button[type="button"]:hover:not(:disabled) {
+    background-color: var(--azul-oscuro);
+}
+
 @media (prefers-reduced-motion: reduce) {
-    .boton-carrito {
-        animation: none;
+
+    html {
+        scroll-behavior: auto;
     }
 
-    .modal-carrito {
-        animation: none;
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+
+    .beneficio:hover,
+    .tarjeta-curso:hover,
+    .valor:hover,
+    .accesibilidad-item:hover,
+    .tarjeta-admin:hover {
+        transform: none;
     }
 }
 
-/* BOTONES DE OPCIONES DE PAGO */
-.modal-carrito > button:not(.cerrar-carrito) {
-    display: block;
-    width: 80%;
-    max-width: 280px;
-    margin: 15px auto;
-    padding: 12px 18px;
-}
-
-.modal-carrito > h3 {
+/* TÍTULO PRINCIPAL */
+.administracion-cursos > h1 {
     text-align: center;
-    margin: 20px 0;
+    color: #183B63;
+    margin-bottom: 12px;
+}
+
+/* TEXTO DESCRIPTIVO */
+.administracion-cursos > p {
+    text-align: center;
+    color: #586779;
+    margin-bottom: 25px;
+}
+
+/* BOTONES DE ADMINISTRACIÓN */
+.administracion-cursos .acciones-administracion {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin: 20px 0 30px;
+}
+
+/* CONTENEDOR DEL MODAL DEL CARRITO */
+.carrito-compras {
+    position: fixed;
+    right: 25px;
+    bottom: 25px;
+    z-index: 1000;
+}
+
+/* FONDO OSCURO */
+.fondo-modal-carrito {
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    background: rgba(0, 0, 0, 0.55);
+}
+
+/* VENTANA DEL CARRITO */
+.modal-carrito {
+    position: relative;
+    width: 100%;
+    max-width: 650px;
+    max-height: 85vh;
+    overflow-y: auto;
+    margin: auto;
+    padding: 30px;
+    border-radius: 15px;
+    background: #ffffff;
+    color: #263445;
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.3);
+}
+
+/* BOTÓN PARA CERRAR */
+.cerrar-carrito {
+    position: absolute;
+    top: 12px;
+    right: 15px;
+    border: none;
+    background: transparent;
+    font-size: 28px;
+    cursor: pointer;
+}
+
+/* PRODUCTOS */
+.producto-carrito {
+    display: grid;
+    grid-template-columns: 100px 1fr;
+    gap: 12px;
+    align-items: center;
+    padding: 15px 0;
+    border-bottom: 1px solid #dce5ef;
+}
+
+.producto-carrito img {
+    width: 100px;
+    height: 80px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.controles-carrito {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+/* COMPRA EXITOSA */
+.compra-exitosa {
+    text-align: center;
+    padding: 25px;
+}
+
+@media (max-width: 600px) {
+    .modal-carrito {
+        padding: 20px;
+        max-height: 90vh;
+    }
+
+    .producto-carrito {
+        grid-template-columns: 75px 1fr;
+    }
+
+    .producto-carrito img {
+        width: 75px;
+        height: 65px;
+    }
+}
+
+.producto-carrito > button {
+    padding: 8px 14px;
+    border: none;
+    border-radius: 6px;
+    background-color: #dc3545;
+    color: #ffffff;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.producto-carrito > button:hover {
+    background-color: #b02a37;
+}
+
+.producto-carrito > button:focus-visible {
+    outline: 3px solid #183B63;
+    outline-offset: 3px;
+}
+
+/* BOTÓN CONTINUAR DESPUÉS DE LA COMPRA */
+.compra-exitosa button {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 12px 28px;
+    border: none;
+    border-radius: 8px;
+    background-color: var(--azul);
+    color: var(--blanco);
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.compra-exitosa button:hover {
+    background-color: var(--azul-oscuro);
+    transform: translateY(-2px);
+}
+
+.compra-exitosa button:focus-visible {
+    outline: 3px solid #C06A00;
+    outline-offset: 3px;
+}
+
+
+/* =====================================
+   DETALLE DEL CURSO
+===================================== */
+
+.detalle-curso-contenedor {
+    width: 100%;
+    max-width: 1200px;
+    margin: 50px auto;
+    padding: 20px;
+}
+
+.detalle-curso-tarjeta {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 35px;
+    align-items: center;
+    background: #FFFFFF;
+    border: 1px solid #DCE5EF;
+    border-radius: 18px;
+    padding: 30px;
+    box-shadow: 0 5px 20px rgba(24, 59, 99, 0.10);
+}
+
+.detalle-curso-imagen {
+    width: 100%;
+    height: 380px;
+    overflow: hidden;
+    border-radius: 14px;
+    background: #EAF3FC;
+}
+
+.detalle-curso-imagen img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.detalle-curso-informacion {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.detalle-curso-etiqueta {
+    width: fit-content;
+    padding: 7px 15px;
+    border-radius: 20px;
+    background: #EAF3FC;
+    color: #24558A;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.detalle-curso-informacion h1 {
+    color: #183B63;
+    font-size: 32px;
+}
+
+.detalle-curso-descripcion {
+    color: #586779;
+    font-size: 16px;
+    line-height: 1.7;
+}
+
+.detalle-curso-datos {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    margin-top: 5px;
+}
+
+.detalle-curso-datos div {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    padding: 15px;
+    background: #F5F8FC;
+    border-radius: 10px;
+}
+
+.detalle-curso-datos span {
+    color: #586779;
+    font-size: 14px;
+}
+
+.detalle-curso-datos strong {
+    color: #183B63;
+    font-size: 17px;
+}
+
+.detalle-curso-datos .detalle-curso-precio {
+    color: #24558A;
+    font-size: 22px;
+}
+
+.detalle-curso-acciones button,
+.detalle-curso-error button {
+    padding: 13px 22px;
+    border: none;
+    border-radius: 8px;
+    background: #24558A;
+    color: #FFFFFF;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.detalle-curso-acciones button:hover,
+.detalle-curso-error button:hover {
+    background: #183B63;
+}
+
+.detalle-curso-mensaje,
+.detalle-curso-error {
+    padding: 35px;
+    text-align: center;
+    background: #FFFFFF;
+    border-radius: 14px;
+    border: 1px solid #DCE5EF;
+}
+
+.detalle-curso-error h1 {
+    color: #183B63;
+    margin-bottom: 15px;
+}
+
+.detalle-curso-error p {
+    color: #586779;
+    margin-bottom: 20px;
+}
+
+@media (max-width: 768px) {
+    .detalle-curso-tarjeta {
+        grid-template-columns: 1fr;
+        padding: 20px;
+    }
+
+    .detalle-curso-imagen {
+        height: 260px;
+    }
+
+    .detalle-curso-informacion h1 {
+        font-size: 26px;
+    }
+}
+
+@media (max-width: 450px) {
+    .detalle-curso-datos {
+        grid-template-columns: 1fr;
+    }
+
+    .detalle-curso-contenedor {
+        padding: 12px;
+    }
 }

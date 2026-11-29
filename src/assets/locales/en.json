@@ -140,6 +140,41 @@
         "fecha": "Date",
         "hora": "Time",
         "cerrar": "Close",
-        "detalle": "Course details"
-}       
+        "detalle": "Course details",
+        "administracionTitulo": "Course management",
+        "administracionDescripcion": "Manage the digital education courses of Aprende sin Barreras.",
+        "registrarCurso": "Register course",
+        "gestionarCategorias": "Manage categories",
+        "editarCurso": "Edit course",
+        "listadoTitulo": "Course list",
+        "confirmarEliminar": "Are you sure you want to delete the course",
+        "eliminado": "Course successfully deleted!",
+        "errorEliminar": "Could not delete the course.",
+        "eliminando": "Deleting...",
+        "editar": "Edit",
+        "catalogoTitulo": "Course catalog",
+        "cursosEncontrados": "Courses found",
+        "buscarCurso": "Search course",
+        "placeholderBuscar": "Enter the name of a course...",
+        "volverCatalogo": "Back to catalog"
+},
+"carrito": {
+    "titulo": "My cart",
+    "vacio": "Your cart is empty.",
+    "precio": "Price",
+    "subtotal": "Subtotal",
+    "total": "Total",
+    "quitar": "Remove",
+    "pagar": "Pay now",
+    "invitado": "Continue as guest",
+    "compraExitosa": "Purchase successful!",
+    "compraDescripcion": "Your purchase has been registered successfully.",
+    "fechaCompra": "Purchase date",
+    "continuar": "Continue",
+    "abrir": "Open cart with",
+    "productos": "items",
+    "cerrar": "Close cart",
+    "disminuir": "Decrease quantity of",
+    "aumentar": "Increase quantity of"
+}
 }       

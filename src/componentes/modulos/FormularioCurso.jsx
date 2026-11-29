@@ -137,12 +137,6 @@ export default function FormularioCurso({categorias, cursoEditando, setCursoEdit
 
         <section>
 
-            <h2>
-                {cursoEditando
-                    ? "Editar curso"
-                    : "Registrar nuevo curso"}
-            </h2>
-
             <form onSubmit={manejarRegistro}>
 
                 <div>

@@ -300,3 +300,62 @@ html[data-saturacion="alta"] #root {
 html[data-saturacion="desaturada"] #root {
     filter: saturate(0);
 }
+
+/* EFECTOS DE DALTONISMO Y SATURACIÓN EN EL CARRITO */
+html[data-daltonismo="protanopia"] .boton-carrito,
+html[data-daltonismo="protanopia"] .modal-carrito {
+    filter: url("#filtro-protanopia");
+}
+
+html[data-daltonismo="deuteranopia"] .boton-carrito,
+html[data-daltonismo="deuteranopia"] .modal-carrito {
+    filter: url("#filtro-deuteranopia");
+}
+
+html[data-daltonismo="tritanopia"] .boton-carrito,
+html[data-daltonismo="tritanopia"] .modal-carrito {
+    filter: url("#filtro-tritanopia");
+}
+
+html[data-saturacion="baja"] .boton-carrito,
+html[data-saturacion="baja"] .modal-carrito {
+    filter: saturate(0.5);
+}
+
+html[data-saturacion="alta"] .boton-carrito,
+html[data-saturacion="alta"] .modal-carrito {
+    filter: saturate(2);
+}
+
+html[data-saturacion="desaturada"] .boton-carrito,
+html[data-saturacion="desaturada"] .modal-carrito {
+    filter: saturate(0);
+}
+
+/* CONTRASTE OSCURO */
+html[data-contraste="oscuro"] .modal-carrito {
+    background-color: #000000 !important;
+    color: #ffffff !important;
+}
+
+html[data-contraste="oscuro"] .modal-carrito * {
+    color: #ffffff !important;
+    border-color: #ffffff !important;
+}
+
+/* CONTRASTE CLARO */
+html[data-contraste="luz"] .modal-carrito {
+    background-color: #ffffff !important;
+    color: #000000 !important;
+}
+
+html[data-contraste="luz"] .modal-carrito * {
+    color: #000000 !important;
+    border-color: #000000 !important;
+}
+
+/* CONTRASTE INVERTIDO */
+html[data-contraste="invertido"] .boton-carrito,
+html[data-contraste="invertido"] .modal-carrito {
+    filter: invert(1) hue-rotate(180deg);
+}
