@@ -51,11 +51,11 @@ export default function Cursos() {
             titulo: textos.cursos.curso3Titulo,
             descripcion: textos.cursos.curso3Descripcion,
             imagen: "/MEDIA/IMG/herramientasDigitales.webp",
-            video: "/MEDIA/VIDEOS/herramientasDigitales.mp4",
+            video: "/MEDIA/VIDEOS/HerramientasDigitales.mp4",
             subtitulos: {
-                es: "/MEDIA/SUBTITULOS/herramientas-es.vtt",
-                en: "/MEDIA/SUBTITULOS/herramientas-en.vtt",
-                fr: "/MEDIA/SUBTITULOS/herramientas-fr.vtt"
+                es: "/subtitles/herramientas-es.vtt",
+                en: "/subtitles/herramientas-en.vtt",
+                fr: "/subtitles/herramientas-fr.vtt"
             }
         },
         {
@@ -63,11 +63,11 @@ export default function Cursos() {
             titulo: textos.cursos.curso4Titulo,
             descripcion: textos.cursos.curso4Descripcion,
             imagen: "/MEDIA/IMG/seguridadDigital.webp",
-            video: "/MEDIA/VIDEOS/seguridadDigital.mp4",
+            video: "/MEDIA/VIDEOS/SeguridadDigital.mp4",
             subtitulos: {
-                es: "/MEDIA/SUBTITULOS/seguridad-es.vtt",
-                en: "/MEDIA/SUBTITULOS/seguridad-en.vtt",
-                fr: "/MEDIA/SUBTITULOS/seguridad-fr.vtt"
+                es: "/subtitles/seguridad-es.vtt",
+                en: "/subtitles/seguridad-en.vtt",
+                fr: "/subtitles/seguridad-fr.vtt"
             }
         }
     ];
