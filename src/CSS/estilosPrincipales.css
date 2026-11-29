@@ -1331,3 +1331,720 @@ textarea:focus-visible {
     }
 
 }
+
+
+/* PAGINA ERROR 404 */
+
+.pagina-404 {
+    min-height: 70vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 30px 20px;
+}
+
+.pagina-404 h1 {
+    font-size: 100px;
+    color: var(--azul);
+    margin: 0;
+}
+
+.pagina-404 h2 {
+    color: var(--azul-oscuro);
+    margin: 10px 0;
+}
+
+.pagina-404 p {
+    color: var(--gris);
+    max-width: 500px;
+    line-height: 1.6;
+}
+
+.pagina-404 button {
+    background-color: var(--azul);
+    color: white;
+    border: none;
+    padding: 12px 22px;
+    border-radius: 6px;
+    cursor: pointer;
+    margin-top: 15px;
+}
+
+.pagina-404 button:hover {
+    background-color: var(--azul-oscuro);
+}
+
+
+/* =====================================
+   ADMINISTRACIÓN DE CURSOS
+===================================== */
+
+.administracion-cursos {
+    width: 90%;
+    max-width: 1150px;
+    margin: 45px auto;
+    animation: aparecer 0.5s ease;
+}
+
+.administracion-cursos > h1 {
+    color: var(--azul-oscuro);
+    font-size: 32px;
+    margin-bottom: 8px;
+}
+
+.administracion-cursos > p {
+    color: var(--gris);
+    margin-bottom: 30px;
+}
+
+.administracion-cursos h2,
+.administracion-cursos h3 {
+    color: var(--azul-oscuro);
+}
+
+.administracion-cursos section {
+    margin-bottom: 25px;
+}
+
+/* FORMULARIO */
+
+.administracion-cursos form {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+    padding: 25px;
+    margin-top: 15px;
+    background: var(--blanco);
+    border: 1px solid var(--borde);
+    border-radius: 14px;
+    box-shadow: 0 5px 18px rgba(24, 59, 99, 0.07);
+}
+
+.administracion-cursos form > div {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.administracion-cursos label {
+    font-weight: bold;
+    color: var(--texto);
+}
+
+.administracion-cursos input,
+.administracion-cursos select,
+.administracion-cursos textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #AAB8C7;
+    border-radius: 8px;
+    background: white;
+    color: var(--texto);
+    font: inherit;
+}
+
+.administracion-cursos textarea {
+    min-height: 110px;
+    resize: vertical;
+}
+
+/* BOTONES */
+
+.administracion-cursos button {
+    padding: 11px 17px;
+    border: none;
+    border-radius: 8px;
+    background: var(--azul);
+    color: white;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.administracion-cursos button:hover:not(:disabled) {
+    background: var(--azul-oscuro);
+    transform: translateY(-2px);
+}
+
+.administracion-cursos button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.administracion-cursos button[type="button"] {
+    background: #64748B;
+}
+
+.administracion-cursos button[type="button"]:hover:not(:disabled) {
+    background: #475569;
+}
+
+/* BUSCADOR Y CATEGORÍAS */
+
+.administracion-cursos input[type="text"] {
+    max-width: 100%;
+}
+
+.administracion-cursos hr {
+    border: 0;
+    border-top: 1px solid var(--borde);
+    margin: 30px 0;
+}
+
+/* TARJETAS DE CURSOS */
+
+.administracion-cursos article {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 22px;
+    background: white;
+    border: 1px solid var(--borde);
+    border-radius: 13px;
+    box-shadow: 0 4px 15px rgba(24, 59, 99, 0.06);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.administracion-cursos article:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 9px 22px rgba(24, 59, 99, 0.12);
+}
+
+.administracion-cursos article h3 {
+    font-size: 21px;
+}
+
+.administracion-cursos article p {
+    color: var(--gris);
+}
+
+.administracion-cursos article img {
+    width: 100%;
+    max-width: 280px;
+    height: 175px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.administracion-cursos article div {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+/* MENSAJES */
+
+.administracion-cursos [role="status"] {
+    padding: 13px;
+    margin-top: 12px;
+    border: 1px solid #39864D;
+    border-radius: 8px;
+    background: #EDF8EE;
+    color: #216B35;
+    font-weight: bold;
+}
+
+.administracion-cursos [role="alert"] {
+    padding: 13px;
+    margin-top: 12px;
+    border: 1px solid #D93636;
+    border-radius: 8px;
+    background: #FFF0F0;
+    color: #A32020;
+    font-weight: bold;
+}
+
+/* CARGA */
+
+.administracion-cursos > p[role="status"] {
+    text-align: center;
+    padding: 25px;
+    background: var(--celeste);
+    border-color: var(--borde);
+    color: var(--azul-oscuro);
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 700px) {
+    .administracion-cursos form {
+        grid-template-columns: 1fr;
+        padding: 18px;
+    }
+
+    .administracion-cursos > h1 {
+        font-size: 26px;
+    }
+
+    .administracion-cursos article div {
+        flex-direction: column;
+    }
+
+    .administracion-cursos article button {
+        width: 100%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .administracion-cursos article,
+    .administracion-cursos button {
+        transition: none;
+    }
+
+    .administracion-cursos article:hover,
+    .administracion-cursos button:hover {
+        transform: none;
+    }
+}
+
+
+/* =====================================
+   TARJETAS DE ADMINISTRACIÓN DE CURSOS
+===================================== */
+
+.lista-cursos-admin {
+    margin-top: 30px;
+}
+
+.lista-cursos-admin > h2 {
+    margin-bottom: 20px;
+}
+
+.rejilla-cursos-admin {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 20px;
+}
+
+.tarjeta-admin {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background: var(--blanco);
+    border: 1px solid var(--borde);
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(24, 59, 99, 0.08);
+}
+
+.tarjeta-admin img {
+    width: 100%;
+    height: 155px;
+    object-fit: cover;
+}
+
+.contenido-tarjeta-admin {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 16px;
+    flex: 1;
+}
+
+.contenido-tarjeta-admin h3 {
+    font-size: 19px;
+    color: var(--azul-oscuro);
+}
+
+.contenido-tarjeta-admin p {
+    color: var(--gris);
+    font-size: 14px;
+}
+
+.categoria-admin {
+    color: var(--azul) !important;
+    font-weight: bold;
+}
+
+.datos-curso-admin {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-size: 14px;
+}
+
+.datos-curso-admin strong {
+    color: var(--azul-oscuro);
+}
+
+/* ORGANIZACIÓN DE LOS BOTONES DE CADA CURSO */
+.acciones-tarjeta-admin {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    margin-top: auto;
+    padding-top: 12px;
+}
+
+.acciones-tarjeta-admin button {
+    flex: 0 1 calc(50% - 10px);
+    max-width: 150px;
+    padding: 10px;
+    text-align: center;
+}
+
+.acciones-tarjeta-admin button {
+    flex: 1;
+    padding: 9px 7px;
+    font-size: 13px;
+}
+
+@media (max-width: 550px) {
+    .rejilla-cursos-admin {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+
+/* BUSCADOR DEL CATÁLOGO */
+
+.filtro-cursos-admin {
+    margin: 25px 0;
+}
+
+.encabezado-catalogo {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.encabezado-catalogo h2 {
+    color: var(--azul-oscuro);
+}
+
+.encabezado-catalogo p {
+    color: var(--gris);
+    font-size: 14px;
+}
+
+.buscador-cursos-admin {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    max-width: 450px;
+}
+
+.buscador-cursos-admin label {
+    font-weight: bold;
+    color: var(--texto);
+}
+
+.buscador-cursos-admin input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--borde);
+    border-radius: 8px;
+    font: inherit;
+}
+
+
+/* BOTONES DE ADMINISTRACIÓN */
+
+.acciones-administracion {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 25px 0;
+}
+
+/* FONDO DEL MODAL */
+
+.fondo-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    background: rgba(15, 35, 58, 0.65);
+}
+
+/* CONTENIDO DEL MODAL */
+
+.contenido-modal {
+    position: relative;
+    width: 100%;
+    max-width: 650px;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 30px;
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.2);
+}
+
+.contenido-modal > h2 {
+    margin-bottom: 20px;
+    color: var(--azul-oscuro);
+}
+
+.cerrar-modal {
+    position: absolute;
+    top: 12px;
+    right: 15px;
+    padding: 5px 12px !important;
+    background: transparent !important;
+    color: var(--azul-oscuro) !important;
+    font-size: 28px !important;
+}
+
+.contenido-modal form {
+    grid-template-columns: 1fr;
+}
+
+@media (max-width: 600px) {
+    .contenido-modal {
+        padding: 22px 16px;
+    }
+
+    .acciones-administracion {
+        flex-direction: column;
+    }
+}
+
+
+.producto-carrito img {
+    width: 100%;
+    max-width: 120px;
+    height: 85px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+
+
+.check-compra {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 75px;
+    height: 75px;
+    margin: 20px auto;
+    border-radius: 50%;
+    background: var(--verde);
+    color: #187A42;
+    font-size: 45px;
+    font-weight: bold;
+    animation: aparecerCheck 0.5s ease;
+}
+
+@keyframes aparecerCheck {
+    0% {
+        transform: scale(0) rotate(-45deg);
+        opacity: 0;
+    }
+    70% {
+        transform: scale(1.2);
+        opacity: 1;
+    }
+    100% {
+        transform: scale(1) rotate(0);
+    }
+}
+
+
+/* BURBUJA FLOTANTE DEL CARRITO */
+.carrito-compras {
+    position: fixed;
+    right: 25px;
+    bottom: 25px;
+    z-index: 1000;
+}
+
+/* Botón circular que representa el carrito */
+.carrito-compras > button {
+    width: 65px;
+    height: 65px;
+    border: none;
+    border-radius: 50%;
+    background: var(--azul);
+    color: var(--blanco);
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.25);
+    animation: flotarCarrito 3s ease-in-out infinite;
+}
+
+/* Movimiento lento de subida y bajada en el mismo lugar */
+@keyframes flotarCarrito {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-12px);
+    }
+}
+
+/* Evita la animación si el usuario prefiere movimiento reducido */
+@media (prefers-reduced-motion: reduce) {
+    .carrito-compras > button {
+        animation: none;
+    }
+}
+
+
+
+/* BURBUJA FLOTANTE DEL CARRITO */
+.carrito-compras {
+    position: fixed;
+    right: 25px;
+    bottom: 25px;
+    z-index: 1000;
+}
+
+.boton-carrito {
+    position: relative;
+    width: 80px;
+    height: 80px;
+    border: none;
+    border-radius: 50%;
+    background: var(--azul);
+    color: var(--blanco);
+    font-size: 34px;
+    cursor: pointer;
+    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.3);
+    animation: flotarCarrito 3s ease-in-out infinite;
+}
+
+.contador-carrito {
+    position: absolute;
+    top: 0;
+    right: 0;
+    min-width: 25px;
+    height: 25px;
+    padding: 3px;
+    border-radius: 50%;
+    background: #D94B4B;
+    color: white;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+@keyframes flotarCarrito {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+}
+
+/* FONDO OSCURO DETRÁS DEL MODAL */
+.fondo-modal-carrito {
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    background: rgba(0, 0, 0, 0.55);
+}
+
+/* VENTANA CENTRAL DEL CARRITO */
+.modal-carrito {
+    position: relative;
+    width: 100%;
+    max-width: 650px;
+    max-height: 85vh;
+    overflow-y: auto;
+    padding: 30px;
+    border-radius: 16px;
+    background: var(--blanco);
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.25);
+    animation: aparecerModal 0.25s ease;
+}
+
+.modal-carrito > h2 {
+    margin-bottom: 20px;
+    color: var(--azul-oscuro);
+}
+
+/* BOTÓN PARA CERRAR EL MODAL */
+.cerrar-carrito {
+    position: absolute;
+    top: 12px;
+    right: 16px;
+    border: none;
+    background: transparent;
+    color: var(--gris);
+    font-size: 30px;
+    cursor: pointer;
+}
+
+@keyframes aparecerModal {
+    from {
+        opacity: 0;
+        transform: scale(0.92);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* ANIMACIÓN DEL CHECK DE COMPRA */
+.check-compra {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 75px;
+    height: 75px;
+    margin: 20px auto;
+    border-radius: 50%;
+    background: var(--verde);
+    color: #187A42;
+    font-size: 45px;
+    font-weight: bold;
+    animation: aparecerCheck 0.5s ease;
+}
+
+@keyframes aparecerCheck {
+    0% { transform: scale(0) rotate(-45deg); opacity: 0; }
+    70% { transform: scale(1.2); opacity: 1; }
+    100% { transform: scale(1) rotate(0); }
+}
+
+@media (max-width: 600px) {
+    .modal-carrito {
+        padding: 25px 18px;
+    }
+
+    .boton-carrito {
+        width: 70px;
+        height: 70px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .boton-carrito {
+        animation: none;
+    }
+
+    .modal-carrito {
+        animation: none;
+    }
+}
+
+/* BOTONES DE OPCIONES DE PAGO */
+.modal-carrito > button:not(.cerrar-carrito) {
+    display: block;
+    width: 80%;
+    max-width: 280px;
+    margin: 15px auto;
+    padding: 12px 18px;
+}
+
+.modal-carrito > h3 {
+    text-align: center;
+    margin: 20px 0;
+}

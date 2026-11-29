@@ -86,6 +86,7 @@ export default function Cursos() {
                                 <img
                                     src={curso.imagen}
                                     alt=""
+                                    loading="eager "
                                 />
                             </div>
 

@@ -35,6 +35,7 @@ export default function Inicio() {
                             alt={textos.inicio.imagenAlt}
                             width="1792"
                             height="592"
+                            loading="eager"
                         />
                     </div>
 
@@ -65,6 +66,7 @@ export default function Inicio() {
                                 alt="Libro y computadora que representan el aprendizaje sencillo"
                                 width="2048"
                                 height="817"
+                                loading="lazy"
                             />
 
                             <h2>{textos.inicio.beneficio1Titulo}</h2>
@@ -77,6 +79,7 @@ export default function Inicio() {
                                 alt="Personas aprendiendo juntas frente a una computadora"
                                 width="1600"
                                 height="639"
+                                loading="lazy"
                             />
 
                             <h2>{textos.inicio.beneficio2Titulo}</h2>
@@ -91,6 +94,7 @@ export default function Inicio() {
                                 alt="Persona aprendiendo a utilizar herramientas digitales"
                                 width="2235"
                                 height="890"
+                                loading="lazy"
                             />
 
                             <h2>{textos.inicio.beneficio3Titulo}</h2>

@@ -32,7 +32,8 @@ export default function Nosotros() {
                 <img
                     className="nosotros-fondo-img"
                     src="/MEDIA/IMG/nosotros/fondoNosotros.webp"
-                    alt=""
+                    alt="ninhos de todo el mundo compartiendo educacion"
+                    loading="eager"
                 />
 
 
@@ -74,7 +75,8 @@ export default function Nosotros() {
                                 <img
                                     className="valor-imagen"
                                     src="/MEDIA/IMG/nosotros/mision.webp"
-                                    alt=""
+                                    alt="imagen refente a nuestra mision"
+                                    loading="eager"
                                 />
 
                                 <h2>{textos.nosotros.misionTitulo}</h2>
@@ -92,7 +94,8 @@ export default function Nosotros() {
                                 <img
                                     className="valor-imagen"
                                     src="/MEDIA/IMG/nosotros/vision.webp"
-                                    alt=""
+                                    alt="imagen refente a nuestra vision"
+                                    loading="eager"
                                 />
 
                                 <h2>{textos.nosotros.visionTitulo}</h2>
@@ -110,7 +113,8 @@ export default function Nosotros() {
                                 <img
                                     className="valor-imagen"
                                     src="/MEDIA/IMG/nosotros/compromiso.webp"
-                                    alt=""
+                                    alt="imagen refente a nuestro compromiso"
+                                    loading="eager"
                                 />
 
                                 <h2>{textos.nosotros.compromisoTitulo}</h2>
