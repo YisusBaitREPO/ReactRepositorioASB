@@ -1,5 +1,7 @@
+
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
+import { createPortal } from "react-dom";
 import { useIdioma } from "../context/IdiomaContext";
 
 export default function Cursos() {
@@ -9,15 +11,17 @@ export default function Cursos() {
 
     // Guarda el curso seleccionado para mostrar su video en el modal.
     const [cursoSeleccionado, setCursoSeleccionado] = useState(null);
-    console.log("Curso seleccionado:", cursoSeleccionado);
-    
+
     // Bloquea el scroll de la página principal mientras el modal está abierto.
     useEffect(() => {
-    document.body.style.overflow = cursoSeleccionado ? "hidden" : "";
+        if (!cursoSeleccionado) return;
 
-    return () => {
-        document.body.style.overflow = "";
-    };
+        const overflowAnterior = document.body.style.overflow;
+        document.body.style.overflow = "hidden";
+
+        return () => {
+            document.body.style.overflow = overflowAnterior;
+        };
     }, [cursoSeleccionado]);
 
     // Contiene la información de cada curso, su video y sus subtítulos.
@@ -78,41 +82,43 @@ export default function Cursos() {
     }
 
     return (
-        <section className="seccion">
-            <div className="contenedor">
-                <div className="titulo-seccion">
-                    <p className="subtitulo">{textos.cursos.subtitulo}</p>
-                    <h1>{textos.cursos.titulo}</h1>
-                    <p>{textos.cursos.descripcion}</p>
-                </div>
+        <>
+            <section className="seccion">
+                <div className="contenedor">
+                    <div className="titulo-seccion">
+                        <p className="subtitulo">{textos.cursos.subtitulo}</p>
+                        <h1>{textos.cursos.titulo}</h1>
+                        <p>{textos.cursos.descripcion}</p>
+                    </div>
 
-                <div className="cursos-contenedor">
-                    {cursos.map(curso => (
-                        <article className="tarjeta-curso" key={curso.id}>
-                            <div className="curso-imagen" aria-hidden="true">
-                                <img src={curso.imagen} alt="" loading="lazy" />
-                            </div>
+                    <div className="cursos-contenedor">
+                        {cursos.map(curso => (
+                            <article className="tarjeta-curso" key={curso.id}>
+                                <div className="curso-imagen" aria-hidden="true">
+                                    <img src={curso.imagen} alt="" loading="lazy" />
+                                </div>
 
-                            <h2>{curso.titulo}</h2>
-                            <p>{curso.descripcion}</p>
+                                <h2>{curso.titulo}</h2>
+                                <p>{curso.descripcion}</p>
 
-                            {/* Este botón abre el video del curso seleccionado. */}
-                            <button type="button" onClick={() => setCursoSeleccionado(curso)}>
-                                {textos.cursos.echarVistazo}
-                            </button>
-                        </article>
-                    ))}
+                                {/* Este botón abre el video del curso seleccionado. */}
+                                <button type="button" onClick={() => setCursoSeleccionado(curso)}>
+                                    {textos.cursos.echarVistazo}
+                                </button>
+                            </article>
+                        ))}
 
-                    <div className="boton-explorar-contenedor">
-                        <Link to="/reservar-cursos" className="boton-explorar">
-                            {textos.cursos.explorar}
-                        </Link>
+                        <div className="boton-explorar-contenedor">
+                            <Link to="/reservar-cursos" className="boton-explorar">
+                                {textos.cursos.explorar}
+                            </Link>
+                        </div>
                     </div>
                 </div>
-            </div>
+            </section>
 
-            {/* El modal aparece únicamente cuando se selecciona un curso. */}
-            {cursoSeleccionado && (
+            {/* El portal muestra el modal fuera de #root para evitar problemas con position: fixed. */}
+            {cursoSeleccionado && createPortal(
                 <div className="modal-video" onClick={cerrarVideo}>
                     <section className="contenido-modal-video" role="dialog" aria-modal="true" aria-labelledby="titulo-video" onClick={e => e.stopPropagation()}>
                         <div className="cabecera-modal-video">
@@ -123,20 +129,18 @@ export default function Cursos() {
                         {/* Reproduce el video seleccionado y ofrece subtítulos en tres idiomas. */}
                         <video key={cursoSeleccionado.id} controls preload="metadata" width="100%">
                             <source src={cursoSeleccionado.video} type="video/mp4" />
-
                             <track kind="subtitles" src={cursoSeleccionado.subtitulos.es} srcLang="es" label="Español" default={idioma === "es"} />
                             <track kind="subtitles" src={cursoSeleccionado.subtitulos.en} srcLang="en" label="English" default={idioma === "en"} />
                             <track kind="subtitles" src={cursoSeleccionado.subtitulos.fr} srcLang="fr" label="Français" default={idioma === "fr"} />
-
                             Tu navegador no puede reproducir este video.
                         </video>
 
                         <p>Selecciona los subtítulos desde el botón CC del reproductor.</p>
-
                         <Link to="/contacto">Inscribirme en este curso</Link>
                     </section>
-                </div>
+                </div>,
+                document.body
             )}
-        </section>
+        </>
     );
 }

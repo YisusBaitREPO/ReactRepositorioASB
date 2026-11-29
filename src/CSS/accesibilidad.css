@@ -359,3 +359,152 @@ html[data-contraste="invertido"] .boton-carrito,
 html[data-contraste="invertido"] .modal-carrito {
     filter: invert(1) hue-rotate(180deg);
 }
+
+
+/* =====================================
+   MODAL DE VIDEO Y ACCESIBILIDAD
+===================================== */
+
+.modal-video {
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 20px;
+}
+
+.contenido-modal-video {
+    width: 700px;
+    max-width: 100%;
+    max-height: calc(100vh - 40px);
+    margin: auto;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    font-size: 1rem;
+}
+
+/* RESPETAR EL TAMAÑO DE TEXTO */
+
+.contenido-modal-video h2 {
+    font-size: 1.375rem;
+}
+
+.contenido-modal-video p,
+.contenido-modal-video a,
+.contenido-modal-video button {
+    font-size: 1rem;
+}
+
+/* =====================================
+   FILTROS DE DALTONISMO
+===================================== */
+
+html[data-daltonismo="protanopia"] .contenido-modal-video {
+    filter: url("#filtro-protanopia");
+}
+
+html[data-daltonismo="deuteranopia"] .contenido-modal-video {
+    filter: url("#filtro-deuteranopia");
+}
+
+html[data-daltonismo="tritanopia"] .contenido-modal-video {
+    filter: url("#filtro-tritanopia");
+}
+
+/* =====================================
+   SATURACIÓN DE COLORES
+===================================== */
+
+html[data-saturacion="baja"] .contenido-modal-video {
+    filter: saturate(0.5);
+}
+
+html[data-saturacion="alta"] .contenido-modal-video {
+    filter: saturate(2);
+}
+
+html[data-saturacion="desaturada"] .contenido-modal-video {
+    filter: saturate(0);
+}
+
+/* =====================================
+   CONTRASTE INVERTIDO
+===================================== */
+
+html[data-contraste="invertido"] .contenido-modal-video {
+    filter: invert(1) hue-rotate(180deg);
+}
+
+/* =====================================
+   CONTRASTE OSCURO
+===================================== */
+
+html[data-contraste="oscuro"] .contenido-modal-video {
+    background-color: #000000 !important;
+    color: #ffffff !important;
+}
+
+html[data-contraste="oscuro"] .contenido-modal-video * {
+    color: #ffffff !important;
+    border-color: #ffffff !important;
+}
+
+html[data-contraste="oscuro"] .contenido-modal-video button,
+html[data-contraste="oscuro"] .contenido-modal-video > a {
+    background-color: #000000 !important;
+    color: #ffffff !important;
+}
+
+/* =====================================
+   CONTRASTE CLARO
+===================================== */
+
+html[data-contraste="luz"] .contenido-modal-video {
+    background-color: #ffffff !important;
+    color: #000000 !important;
+}
+
+html[data-contraste="luz"] .contenido-modal-video * {
+    color: #000000 !important;
+    border-color: #000000 !important;
+}
+
+html[data-contraste="luz"] .contenido-modal-video button,
+html[data-contraste="luz"] .contenido-modal-video > a {
+    background-color: #ffffff !important;
+    color: #000000 !important;
+}
+
+/* =====================================
+   ENLACES RESALTADOS
+===================================== */
+
+html[data-enlaces="resaltados"] .contenido-modal-video a {
+    background-color: #fff2a8 !important;
+    color: #000000 !important;
+    text-decoration: underline !important;
+    text-decoration-thickness: 3px !important;
+}
+
+/* =====================================
+   RESPONSIVE
+===================================== */
+
+@media (max-width: 600px) {
+    .modal-video {
+        padding: 10px;
+    }
+
+    .contenido-modal-video {
+        max-height: calc(100vh - 20px);
+        padding: 15px;
+    }
+
+    .cabecera-modal-video h2 {
+        font-size: 1.2rem;
+    }
+}
