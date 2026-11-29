@@ -95,7 +95,7 @@ export default function Cursos() {
                         {cursos.map(curso => (
                             <article className="tarjeta-curso" key={curso.id}>
                                 <div className="curso-imagen" aria-hidden="true">
-                                    <img src={curso.imagen} alt="" loading="lazy" />
+                                    <img src={curso.imagen} alt='Imagen referente al curso' loading="eager" />
                                 </div>
 
                                 <h2>{curso.titulo}</h2>
