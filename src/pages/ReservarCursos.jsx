@@ -1,9 +1,7 @@
 
 import { useEffect, useState } from "react";
 import { useIdioma } from "../context/IdiomaContext";
-
 import { obtenerCursos, obtenerCategorias } from "../JS/apiCursosASB";
-
 import GestionarCategorias from "../componentes/modulos/GestionarCategorias";
 import FormularioCurso from "../componentes/modulos/FormularioCurso";
 import ListaCursos from "../componentes/modulos/ListarCursos";
@@ -84,11 +82,12 @@ export default function ReservarCursos() {
         });
     }
 
-    // Consulta los cursos y las categorías de la API.
+    // Consulta los cursos y las categorías de la API al mismo tiempo.
     async function cargarDatos() {
+        setCargando(true);
+
         try {
-            const datosCursos = await obtenerCursos();
-            const datosCategorias = await obtenerCategorias();
+            const [datosCursos, datosCategorias] = await Promise.all([obtenerCursos(), obtenerCategorias()]);
 
             setCursos(datosCursos);
             setListaCategorias(datosCategorias);
@@ -112,7 +111,6 @@ export default function ReservarCursos() {
 
     // Filtra los cursos utilizando sus nombres y categorías traducidos.
     const cursosFiltrados = cursosTraducidos.filter(curso => {
-
         const coincideNombre = curso.nombre
             ?.toLowerCase()
             .includes(busqueda.toLowerCase());
@@ -147,16 +145,6 @@ export default function ReservarCursos() {
         setModalCategorias(false);
     }
 
-    // Muestra un mensaje mientras se cargan los datos.
-    if (cargando) {
-        return <p role="status" aria-live="polite">{t.cargando}</p>;
-    }
-
-    // Muestra un mensaje si ocurre un error al consultar la API.
-    if (error) {
-        return <p role="alert">{error}</p>;
-    }
-
     return (
         <main className="administracion-cursos">
 
@@ -164,110 +152,90 @@ export default function ReservarCursos() {
 
             <p>{t.administracionDescripcion}</p>
 
-            <div className="acciones-administracion">
+            {cargando && <p role="status" aria-live="polite">{t.cargando}</p>}
 
-                <button type="button" onClick={abrirModalCursos}>
-                    {t.registrarCurso}
-                </button>
+            {error && <p role="alert">{error}</p>}
 
-                <button type="button" onClick={() => setModalCategorias(true)}>
-                    {t.gestionarCategorias}
-                </button>
+            {!cargando && !error && (
+                <>
+                    <div className="acciones-administracion">
 
-            </div>
-
-            <CarritoCompras
-                cursos={cursos}
-                carrito={carrito}
-                setCarrito={setCarrito}
-            />
-
-            <FiltroCursos
-                busqueda={busqueda}
-                setBusqueda={setBusqueda}
-                cantidadCursos={cursosFiltrados.length}
-            />
-
-            <ListaCursos
-                cursos={cursosFiltrados}
-                alEditar={iniciarEdicion}
-                alActualizar={cargarDatos}
-                alAgregarCarrito={agregarAlCarrito}
-                idioma={idioma}
-                moneda={moneda[idioma] || "PEN"}
-                formatearPrecio={formatearPrecio}
-            />
-
-            {modalCursos && (
-                <div className="fondo-modal" onClick={cerrarModalCursos}>
-
-                    <div
-                        className="contenido-modal"
-                        onClick={e => e.stopPropagation()}
-                        role="dialog"
-                        aria-modal="true"
-                        aria-labelledby="titulo-modal-cursos"
-                    >
-
-                        <button
-                            className="cerrar-modal"
-                            type="button"
-                            onClick={cerrarModalCursos}
-                            aria-label={t.cerrar}
-                        >
-                            ×
+                        <button type="button" onClick={abrirModalCursos}>
+                            {t.registrarCurso}
                         </button>
 
-                        <h2 id="titulo-modal-cursos">
-                            {cursoEditando ? t.editarCurso : t.registrarCurso}
-                        </h2>
-
-                        <FormularioCurso
-                            categorias={categorias}
-                            cursoEditando={cursoEditando}
-                            setCursoEditando={setCursoEditando}
-                            alActualizar={cargarDatos}
-                            alCerrar={cerrarModalCursos}
-                        />
-
-                    </div>
-                </div>
-            )}
-
-            {modalCategorias && (
-                <div className="fondo-modal" onClick={cerrarModalCategorias}>
-
-                    <div
-                        className="contenido-modal"
-                        onClick={e => e.stopPropagation()}
-                        role="dialog"
-                        aria-modal="true"
-                        aria-labelledby="titulo-modal-categorias"
-                    >
-
-                        <button
-                            className="cerrar-modal"
-                            type="button"
-                            onClick={cerrarModalCategorias}
-                            aria-label={t.cerrar}
-                        >
-                            ×
-                        </button>
-
-                        <h2 id="titulo-modal-categorias">
+                        <button type="button" onClick={() => setModalCategorias(true)}>
                             {t.gestionarCategorias}
-                        </h2>
-
-                        <GestionarCategorias
-                            listaCategorias={listaCategorias}
-                            categoriaSeleccionada={categoriaSeleccionada}
-                            setCategoriaSeleccionada={setCategoriaSeleccionada}
-                            alActualizar={cargarDatos}
-                            alCerrar={cerrarModalCategorias}
-                        />
+                        </button>
 
                     </div>
-                </div>
+
+                    <CarritoCompras
+                        cursos={cursos}
+                        carrito={carrito}
+                        setCarrito={setCarrito}
+                    />
+
+                    <FiltroCursos
+                        busqueda={busqueda}
+                        setBusqueda={setBusqueda}
+                        cantidadCursos={cursosFiltrados.length}
+                    />
+
+                    <ListaCursos
+                        cursos={cursosFiltrados}
+                        alEditar={iniciarEdicion}
+                        alActualizar={cargarDatos}
+                        alAgregarCarrito={agregarAlCarrito}
+                        idioma={idioma}
+                        moneda={moneda[idioma] || "PEN"}
+                        formatearPrecio={formatearPrecio}
+                    />
+
+                    {modalCursos && (
+                        <div className="fondo-modal" onClick={cerrarModalCursos}>
+                            <div className="contenido-modal" onClick={e => e.stopPropagation()} role="dialog" aria-modal="true" aria-labelledby="titulo-modal-cursos">
+
+                                <button className="cerrar-modal" type="button" onClick={cerrarModalCursos} aria-label={t.cerrar}>×</button>
+
+                                <h2 id="titulo-modal-cursos">
+                                    {cursoEditando ? t.editarCurso : t.registrarCurso}
+                                </h2>
+
+                                <FormularioCurso
+                                    categorias={categorias}
+                                    cursoEditando={cursoEditando}
+                                    setCursoEditando={setCursoEditando}
+                                    alActualizar={cargarDatos}
+                                    alCerrar={cerrarModalCursos}
+                                />
+
+                            </div>
+                        </div>
+                    )}
+
+                    {modalCategorias && (
+                        <div className="fondo-modal" onClick={cerrarModalCategorias}>
+                            <div className="contenido-modal" onClick={e => e.stopPropagation()} role="dialog" aria-modal="true" aria-labelledby="titulo-modal-categorias">
+
+                                <button className="cerrar-modal" type="button" onClick={cerrarModalCategorias} aria-label={t.cerrar}>×</button>
+
+                                <h2 id="titulo-modal-categorias">
+                                    {t.gestionarCategorias}
+                                </h2>
+
+                                <GestionarCategorias
+                                    listaCategorias={listaCategorias}
+                                    categoriaSeleccionada={categoriaSeleccionada}
+                                    setCategoriaSeleccionada={setCategoriaSeleccionada}
+                                    alActualizar={cargarDatos}
+                                    alCerrar={cerrarModalCategorias}
+                                />
+
+                            </div>
+                        </div>
+                    )}
+                </>
             )}
 
         </main>
